@@ -1,0 +1,1955 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="tool">
+<meta name="design-style" content="vitals">
+<title>Thi thử & Luyện viết Tự luận Lâm sàng Ngoại khoa Y3 — Tiêu hóa</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+<style>
+:root {
+  color-scheme: light;
+  --background: #ffffff;
+  --surface-container-low: #f1f7f8;
+  --surface-container: #e3f1f3;
+  --surface-container-high: #d5e9ec;
+  --on-surface: #1b2b33;
+  --on-surface-variant: #46585f;
+  --outline: #7b9198;
+  --outline-variant: #d5e3e5;
+  --primary: #0f7c8a;
+  --on-primary: #ffffff;
+  --primary-container: #e3f1f3;
+  --on-primary-container: #0a5560;
+  --secondary: #1d5e3a;
+  --tertiary: #2e7d4f;
+  --error: #b3261e;
+  --on-error: #ffffff;
+  --data-1: #0f7c8a;
+  --data-2: #2e7d4f;
+  --data-3: #b86e00;
+  --data-4: #5c5fb0;
+  --data-context: #b8c7ca;
+  --positive: #2e7d4f;
+  --warning: #b86e00;
+  --focus: #0f7c8a;
+  --font-headline: 'Be Vietnam Pro', sans-serif;
+  --font-body: 'Be Vietnam Pro', sans-serif;
+  --font-label: 'Be Vietnam Pro', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+  --rounded: 0.625rem;
+  --rounded-lg: 0.875rem;
+  --rounded-full: 9999px;
+  --top-bar: 6px solid var(--primary);
+  --status-bar-width: 4px;
+  --card-border: 1px solid var(--outline-variant);
+  --card-lift: 0 1px 2px rgb(27 43 51 / 0.05), 0 6px 16px rgb(27 43 51 / 0.05);
+  --display-size: clamp(1.65rem, 1.3rem + 1.1vw, 2.15rem);
+  --headline-size: clamp(1.2rem, 1.05rem + 0.45vw, 1.45rem);
+  --subhead-size: clamp(1.02rem, 0.96rem + 0.25vw, 1.15rem);
+  --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+  --label-size: 0.75rem;
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.6;
+}
+header { position: static !important; }
+button, input, select, textarea { font-family: inherit; }
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.page-shell {
+  border-top: var(--top-bar);
+  min-height: 100vh;
+}
+
+.page-grid {
+  display: grid;
+  gap: var(--space-lg);
+  padding: var(--space-lg);
+  max-width: 1240px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.page-grid * { min-width: 0; }
+
+/* Header */
+.app-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--space-md);
+  padding-bottom: var(--space-md);
+  border-bottom: var(--card-border);
+}
+.title {
+  font-family: var(--font-headline);
+  font-size: var(--display-size);
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  line-height: 1.12;
+  color: var(--on-surface);
+  margin: 0;
+}
+.lede {
+  font-size: 1.02rem;
+  line-height: 1.55;
+  color: var(--on-surface-variant);
+  max-width: 65ch;
+  margin: var(--space-xs) 0 0;
+}
+.kicker {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--on-primary-container);
+  margin-bottom: var(--space-xs);
+}
+
+/* Status cards & chips */
+.card {
+  background: var(--background);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  box-shadow: var(--card-lift);
+}
+.status-card {
+  background: var(--background);
+  border: var(--card-border);
+  border-left: var(--status-bar-width) solid var(--primary);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md) var(--space-lg);
+}
+.status-card[data-status="ok"] { border-left-color: var(--tertiary); }
+.status-card[data-status="alert"] { border-left-color: var(--error); }
+.status-card[data-status="warn"] { border-left-color: var(--warning); }
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: var(--label-size);
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--rounded-full);
+  background: color-mix(in srgb, var(--tertiary) 14%, var(--background));
+  color: var(--secondary);
+}
+.chip[data-status="info"] { background: var(--primary-container); color: var(--on-primary-container); }
+.chip[data-status="alert"] { background: color-mix(in srgb, var(--error) 10%, var(--background)); color: var(--error); }
+.chip[data-status="warn"] { background: color-mix(in srgb, var(--warning) 14%, var(--background)); color: var(--on-surface); }
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  min-height: 44px;
+  padding: 0 var(--space-md);
+  border-radius: var(--rounded);
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+}
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-primary { background: var(--primary); color: var(--on-primary); }
+.btn-primary:hover:not(:disabled) { background: var(--on-primary-container); }
+.btn-outline { background: var(--background); color: var(--primary); border-color: var(--primary); }
+.btn-outline:hover:not(:disabled) { background: var(--surface-container-low); }
+.btn-subtle { background: var(--surface-container); color: var(--on-primary-container); }
+.btn-subtle:hover:not(:disabled) { background: var(--surface-container-high); }
+.btn-danger { background: var(--background); color: var(--error); border-color: var(--error); }
+.btn-danger:hover:not(:disabled) { background: color-mix(in srgb, var(--error) 8%, var(--background)); }
+
+/* Dashboard KPI row */
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+  gap: var(--space-md);
+}
+.kpi-label {
+  font-size: var(--label-size);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--on-surface-variant);
+}
+.kpi-val {
+  font-family: var(--font-headline);
+  font-weight: 800;
+  font-size: 1.65rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--on-surface);
+  margin: var(--space-xs) 0 0;
+}
+.kpi-cap {
+  font-size: 0.85rem;
+  color: var(--on-surface-variant);
+  margin-top: var(--space-xs);
+}
+
+/* Filters */
+.filter-bar {
+  display: grid;
+  grid-template-columns: 2fr 1.2fr 1fr auto;
+  gap: var(--space-md);
+  align-items: end;
+}
+.field-group { display: flex; flex-direction: column; gap: var(--space-xs); }
+.field-label {
+  font-size: var(--label-size);
+  font-weight: 600;
+  color: var(--on-surface);
+}
+.input-control, .select-control, .textarea-control {
+  width: 100%;
+  background: var(--background);
+  color: var(--on-surface);
+  border: 1px solid var(--outline);
+  border-radius: var(--rounded);
+  padding: 0.625rem 0.75rem;
+  font-size: 0.9375rem;
+  transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+}
+.select-control { padding-right: 2rem; min-height: 44px; }
+.input-control { min-height: 44px; }
+.textarea-control { min-height: 112px; resize: vertical; line-height: 1.55; }
+.input-control:focus, .select-control:focus, .textarea-control:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 18%, transparent);
+  outline: none;
+}
+
+/* Case Grid */
+.case-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: var(--space-lg);
+}
+.case-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-md);
+  background: var(--background);
+  border: var(--card-border);
+  border-left: var(--status-bar-width) solid var(--primary);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  box-shadow: var(--card-lift);
+  transition: transform var(--dur-short) var(--ease-out);
+}
+.case-card:hover { transform: translateY(-2px); }
+.case-card[data-done="true"] { border-left-color: var(--tertiary); }
+.case-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-xs);
+}
+.case-title {
+  font-family: var(--font-headline);
+  font-size: var(--subhead-size);
+  font-weight: 700;
+  line-height: 1.3;
+  margin: var(--space-xs) 0 0;
+  color: var(--on-surface);
+}
+.case-desc {
+  font-size: 0.9rem;
+  color: var(--on-surface-variant);
+  margin: var(--space-xs) 0 0;
+}
+.case-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+  padding-top: var(--space-sm);
+  border-top: 1px solid var(--outline-variant);
+}
+.mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.85rem;
+}
+
+/* Workspace Split Layout */
+.workspace-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-md);
+  background: var(--background);
+  border: var(--card-border);
+  border-left: var(--status-bar-width) solid var(--primary);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md) var(--space-lg);
+  box-shadow: var(--card-lift);
+}
+.timer-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-md);
+}
+.timer-readout {
+  font-family: var(--font-mono);
+  font-size: 1.5rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--on-surface);
+  background: var(--surface-container-low);
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--rounded);
+  border: 1px solid var(--outline-variant);
+}
+.timer-readout[data-phase="warning"] { color: var(--error); border-color: var(--error); }
+
+.workspace-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+.vignette-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  position: sticky;
+  top: var(--space-md);
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
+}
+
+.section-heading {
+  font-family: var(--font-headline);
+  font-size: var(--headline-size);
+  font-weight: 700;
+  margin: 0;
+  color: var(--on-surface);
+}
+.sub-heading {
+  font-family: var(--font-headline);
+  font-size: var(--subhead-size);
+  font-weight: 700;
+  margin: 0 0 var(--space-xs);
+  color: var(--on-surface);
+}
+
+/* Lab table with Vitals range band */
+.lab-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+.lab-table th {
+  text-align: left;
+  background: var(--surface-container-low);
+  color: var(--on-surface-variant);
+  font-size: var(--label-size);
+  font-weight: 600;
+  text-transform: uppercase;
+  padding: var(--space-sm);
+  border-bottom: 1px solid var(--outline-variant);
+}
+.lab-table td {
+  padding: var(--space-sm);
+  border-bottom: 1px solid var(--outline-variant);
+  vertical-align: middle;
+}
+.range-track {
+  position: relative;
+  height: 8px;
+  background: var(--surface-container-low);
+  border-radius: var(--rounded-full);
+  overflow: hidden;
+  min-width: 80px;
+}
+.range-band {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: color-mix(in srgb, var(--tertiary) 25%, transparent);
+}
+.range-dot {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  border-radius: var(--rounded-full);
+  background: var(--tertiary);
+}
+.range-dot[data-abnormal="true"] { background: var(--error); }
+
+/* Phase tabs */
+.phase-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  border-bottom: 1px solid var(--outline-variant);
+  padding-bottom: var(--space-sm);
+}
+.tab-btn {
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  background: transparent;
+  border: none;
+  border-bottom: 3px solid transparent;
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--on-surface-variant);
+  cursor: pointer;
+}
+.tab-btn[aria-selected="true"] {
+  color: var(--primary);
+  border-bottom-color: var(--primary);
+}
+
+/* Question cards */
+.question-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+.q-card {
+  background: var(--background);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  box-shadow: var(--card-lift);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+.q-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-sm);
+}
+.q-prompt {
+  font-size: 0.9375rem;
+  color: var(--on-surface-variant);
+  margin: 0;
+}
+.sub-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: var(--space-md);
+}
+.hint-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: center;
+}
+.callout {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  border-left: var(--status-bar-width) solid var(--primary);
+  border-radius: var(--rounded);
+  padding: var(--space-sm) var(--space-md);
+  font-size: 0.9rem;
+}
+.callout[data-level="2"] {
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  border-left-color: var(--warning);
+}
+.rubric-box {
+  background: var(--surface-container-low);
+  border: 1px solid var(--outline-variant);
+  border-left: var(--status-bar-width) solid var(--tertiary);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  font-size: 0.9rem;
+}
+
+.action-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-md);
+  background: var(--background);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md) var(--space-lg);
+}
+.inline-msg {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--secondary);
+}
+.pdqi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+  gap: var(--space-sm);
+}
+.pdqi-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  padding: var(--space-sm);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--rounded);
+  background: var(--background);
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.pdqi-item input {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: var(--primary);
+}
+.hidden { display: none !important; }
+
+@media (max-width: 900px) {
+  .workspace-layout { grid-template-columns: 1fr; }
+  .vignette-panel { position: static; max-height: none; }
+}
+@media (max-width: 640px) {
+  .page-grid { padding: var(--space-md); gap: var(--space-md); }
+  .filter-bar { grid-template-columns: 1fr; }
+  .app-header { align-items: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<div class="page-shell">
+  <main class="page-grid" id="app-root">
+    <!-- HEADER -->
+    <header class="app-header">
+      <div>
+        <div class="kicker">Ngoại khoa Y3 — Chuyên khoa Tiêu hóa &amp; Gan mật</div>
+        <h1 class="title">Luyện thi Tình huống Lâm sàng Ngoại Tiêu hóa</h1>
+        <p class="lede">Mô phỏng thi tự luận 45 phút (Phần A 30 phút &amp; Phần B 15 phút) với 9 ca bệnh trọng tâm, gợi ý tư duy 2 cấp độ, tiêu chuẩn phân độ lâm sàng và phiếu diễn tiến SOAP hậu phẫu.</p>
+      </div>
+      <div class="hint-controls">
+        <span class="chip" data-status="info" id="save-status">Đang đồng bộ trạng thái</span>
+        <button type="button" class="btn btn-outline hidden" id="btn-back-dashboard" onclick="goDashboard()">
+          <i data-lucide="layout-grid" aria-hidden="true"></i> Danh sách đề thi
+        </button>
+      </div>
+    </header>
+
+    <!-- DASHBOARD VIEW -->
+    <section id="view-dashboard" class="question-list">
+      <div class="kpi-row">
+        <div class="status-card">
+          <div class="kpi-label">Ngân hàng tình huống</div>
+          <div class="kpi-val" id="kpi-total">9 ca</div>
+          <div class="kpi-cap">Bao phủ toàn bộ mục tiêu Ngoại Tiêu hóa Y3</div>
+        </div>
+        <div class="status-card" data-status="ok">
+          <div class="kpi-label">Tiến độ hoàn thành</div>
+          <div class="kpi-val" id="kpi-completed">0 / 9</div>
+          <div class="kpi-cap">Tự động lưu nội dung bài viết từng câu</div>
+        </div>
+        <div class="status-card" data-status="warn">
+          <div class="kpi-label">Cấu trúc thời gian thi</div>
+          <div class="kpi-val">45 phút</div>
+          <div class="kpi-cap">30 phút Phần A (4 câu) · 15 phút Phần B (3 câu)</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="filter-bar">
+          <div class="field-group">
+            <label class="field-label" for="filter-search">Tìm theo tên bệnh, thang điểm hoặc từ khóa</label>
+            <input type="search" id="filter-search" class="input-control" placeholder="Ví dụ: TG18, Charcot, Alvarado, Nyhus, Goodsall..." oninput="applyFilters()">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="filter-group">Nhóm bệnh lý</label>
+            <select id="filter-group" class="select-control" onchange="applyFilters()">
+              <option value="all">Tất cả nhóm bệnh</option>
+              <option value="ganmat">Gan – Mật – Tụy</option>
+              <option value="ongtieuhoa">Ống tiêu hóa cấp cứu</option>
+              <option value="thanhbung">Thành bụng &amp; Hậu môn – Trực tràng</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="filter-diff">Mức độ khó</label>
+            <select id="filter-diff" class="select-control" onchange="applyFilters()">
+              <option value="all">Tất cả mức độ</option>
+              <option value="Cơ bản">Cơ bản</option>
+              <option value="Trung bình">Trung bình</option>
+              <option value="Nâng cao">Nâng cao</option>
+            </select>
+          </div>
+          <button type="button" class="btn btn-subtle" onclick="resetFilters()">Đặt lại bộ lọc</button>
+        </div>
+      </div>
+
+      <div class="case-grid" id="case-grid"></div>
+    </section>
+
+    <!-- EXAM WORKSPACE VIEW -->
+    <section id="view-workspace" class="question-list hidden">
+      <div class="workspace-bar">
+        <div>
+          <div class="kicker" id="ws-case-code">ĐỀ THI LÂM SÀNG</div>
+          <h2 class="section-heading" id="ws-case-title">Tên ca bệnh</h2>
+        </div>
+        <div class="timer-box">
+          <div>
+            <div class="kpi-label" id="timer-phase-label">Phần A — 30:00</div>
+            <div class="timer-readout" id="timer-display">30:00</div>
+          </div>
+          <button type="button" class="btn btn-outline" id="btn-toggle-timer" onclick="toggleTimer()">Tạm dừng</button>
+          <button type="button" class="btn btn-subtle" id="btn-reset-timer" onclick="resetExamTimer(this)">Đặt lại 45'</button>
+        </div>
+      </div>
+
+      <div class="workspace-layout">
+        <!-- LEFT: CLINICAL VIGNETTE -->
+        <aside class="card vignette-panel" aria-label="Dữ kiện lâm sàng ca bệnh">
+          <div class="phase-tabs" role="tablist">
+            <button type="button" class="tab-btn" id="tab-vignette-a" role="tab" aria-selected="true" onclick="switchPhase('A')">Dữ kiện Phần A</button>
+            <button type="button" class="tab-btn" id="tab-vignette-b" role="tab" aria-selected="false" onclick="switchPhase('B')">Dữ kiện Phần B (CLS &amp; HP1)</button>
+          </div>
+
+          <div id="vignette-a-content"></div>
+          <div id="vignette-b-content" class="hidden"></div>
+        </aside>
+
+        <!-- RIGHT: 7 ESSAY QUESTIONS -->
+        <div class="question-list">
+          <div class="status-card" data-status="info">
+            <div class="case-meta">
+              <strong id="phase-banner-title">Phần A (Câu 1 – Câu 4 · 4,0 điểm · 30 phút)</strong>
+              <div class="hint-controls">
+                <button type="button" class="btn btn-primary" id="btn-next-phase" onclick="switchPhase('B')">Mở Phần B (CLS &amp; SOAP)</button>
+                <button type="button" class="btn btn-outline hidden" id="btn-prev-phase" onclick="switchPhase('A')">Quay lại Phần A</button>
+              </div>
+            </div>
+            <p class="q-prompt" id="phase-banner-note" style="margin-top: var(--space-xs);">Hoàn thành tiếp cận lâm sàng ban đầu, biện luận chẩn đoán, chỉ định cận lâm sàng và báo cáo ISBAR trước khi mở Phần B.</p>
+          </div>
+
+          <!-- PART A QUESTIONS -->
+          <div id="questions-part-a" class="question-list">
+            <!-- Q1 -->
+            <article class="q-card">
+              <div class="q-header">
+                <div>
+                  <span class="chip" data-status="info">Câu 1 · 1,0 điểm</span>
+                  <h3 class="case-title">1a. Phân loại dữ kiện &amp; 1b. Hỏi thêm 3 điều, Khám thêm 2 điều</h3>
+                </div>
+                <div class="hint-controls">
+                  <button type="button" class="btn btn-subtle" onclick="toggleHint('q1', 1)">Gợi ý Cấp 1</button>
+                  <button type="button" class="btn btn-subtle" onclick="toggleHint('q1', 2)">Gợi ý Cấp 2</button>
+                </div>
+              </div>
+              <div id="hint-q1-1" class="callout hidden"></div>
+              <div id="hint-q1-2" class="callout hidden" data-level="2"></div>
+              <div class="sub-grid">
+                <div class="field-group">
+                  <label class="field-label" for="ans-q1-cn">1a. Triệu chứng cơ năng (lời kể người bệnh)</label>
+                  <textarea id="ans-q1-cn" class="textarea-control" oninput="saveAnswer('q1_cn', this.value)"></textarea>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="ans-q1-tt">1a. Triệu chứng thực thể (khám thực thể)</label>
+                  <textarea id="ans-q1-tt" class="textarea-control" oninput="saveAnswer('q1_tt', this.value)"></textarea>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="ans-q1-st">1a. Dấu hiệu sinh tồn &amp; toàn thân</label>
+                  <textarea id="ans-q1-st" class="textarea-control" oninput="saveAnswer('q1_st', this.value)"></textarea>
+                </div>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="ans-q1-hk">1b. Hỏi thêm 3 điều &amp; Khám thêm 2 điều (nêu rõ mục đích xác định/loại trừ)</label>
+                <textarea id="ans-q1-hk" class="textarea-control" oninput="saveAnswer('q1_hk', this.value)"></textarea>
+              </div>
+              <div id="rubric-q1" class="rubric-box hidden"></div>
+            </article>
+
+            <!-- Q2 -->
+            <article class="q-card">
+              <div class="q-header">
+                <div>
+                  <span class="chip" data-status="info">Câu 2 · 2,0 điểm</span>
+                  <h3 class="case-title">2a. Danh sách vấn đề ưu tiên &amp; 2b. Chẩn đoán sơ bộ / phân biệt &amp; Cơ chế giải phẫu</h3>
+                </div>
+                <div class="hint-controls">
+                  <button type="button" class="btn btn-subtle" onclick="toggleHint('q2', 1)">Gợi ý Cấp 1</button>
+                  <button type="button" class="btn btn-subtle" onclick="toggleHint('q2', 2)">Gợi ý Cấp 2</button>
+                </div>
+              </div>
+              <div id="hint-q2-1" class="callout hidden"></div>
+              <div id="hint-q2-2" class="callout hidden" data-level="2"></div>
+              <div class="field-group">
+                <label class="field-label" for="ans-q2-vd">2a. Liệt kê các vấn đề theo thứ tự ưu tiên + Dữ kiện chứng minh</label>
+                <textarea id="ans-q2-vd" class="textarea-control" oninput="saveAnswer('q2_vd', this.value)"></textarea>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="ans-q2-cd">2b. Chẩn đoán sơ bộ, 2 chẩn đoán phân biệt (nêu lý do) &amp; cơ chế giải phẫu liên quan</label>
+                <textarea id="ans-q2-cd" class="textarea-control" oninput="saveAnswer('q2_cd', this.value)"></textarea>
+              </div>
+              <div id="rubric-q2" class="rubric-box hidden"></div>
+            </article>
+
+            <!-- Q3 -->
+            <article class="q-card">
+              <div class="q-header">
+                <div>
+                  <span class="chip" data-status="info">Câu 3 · 0,5 điểm</span>
+                  <h3 class="case-title">Đề nghị Cận lâm sàng hợp lý &amp; Chống chỉ định / Lưu ý an toàn</h3>
+                </div>
+                <div class="hint-controls">
+                  <button type="button" class="btn btn-subtle" onclick="toggleHint('q3', 1)">Gợi ý Cấp 1</button>
+                  <button type="button" class="btn btn-subtle" onclick="toggleHint('q3', 2)">Gợi ý Cấp 2</button>
+                </div>
+              </div>
+              <div id="hint-q3-1" class="callout hidden"></div>
+              <div id="hint-q3-2" class="callout hidden" data-level="2"></div>
+              <div class="field-group">
+                <label class="field-label" for="ans-q3-cls">Xét nghiệm, chẩn đoán hình ảnh đầu tay (nêu thứ tự ưu tiên) &amp; các chống chỉ định cần tránh</label>
+                <textarea id="ans-q3-cls" class="textarea-control" oninput="saveAnswer('q3_cls', this.value)"></textarea>
+              </div>
+              <div id="rubric-q3" class="rubric-box hidden"></div>
+            </article>
+
+            <!-- Q4 -->
+            <article class="q-card">
+              <div class="q-header">
+                <div>
+                  <span class="chip" data-status="info">Câu 4 · 0,5 điểm</span>
+                  <h3 class="case-title">Báo cáo bác sĩ trực / điều trị theo cấu trúc ISBAR</h3>
+                </div>
+                <div class="hint-controls">
+                  <button type="button" class="btn btn-subtle" onclick="toggleHint('q4', 1)">Gợi ý Cấp 1</button>
+                  <button type="button" class="btn btn-subtle" onclick="toggleHint('q4', 2)">Gợi ý Cấp 2</button>
+                </div>
+              </div>
+              <div id="hint-q4-1" class="callout hidden"></div>
+              <div id="hint-q4-2" class="callout hidden" data-level="2"></div>
+              <div class="field-group">
+                <label class="field-label" for="ans-q4-isbar">Trình bày ngắn gọn I (Identify) – S (Situation) – B (Background) – A (Assessment) – R (Recommendation)</label>
+                <textarea id="ans-q4-isbar" class="textarea-control" oninput="saveAnswer('q4_isbar', this.value)"></textarea>
+              </div>
+              <div id="rubric-q4" class="rubric-box hidden"></div>
+            </article>
+          </div>
+
+          <!-- PART B QUESTIONS -->
+          <div id="questions-part-b" class="question-list hidden">
+            <!-- Q5 -->
+            <article class="q-card">
+              <div class="q-header">
+                <div>
+                  <span class="chip" data-status="info">Câu 5 · 1,5 điểm</span>
+                  <h3 class="case-title">5a. Đọc kết quả Cận lâm sàng &amp; 5b. Chẩn đoán xác định đầy đủ</h3>
+                </div>
+                <div class="hint-controls">
+                  <button type="button" class="btn btn-subtle" onclick="toggleHint('q5', 1)">Gợi ý Cấp 1</button>
+                  <button type="button" class="btn btn-subtle" onclick="toggleHint('q5', 2)">Gợi ý Cấp 2</button>
+                </div>
+              </div>
+              <div id="hint-q5-1" class="callout hidden"></div>
+              <div id="hint-q5-2" class="callout hidden" data-level="2"></div>
+              <div class="field-group">
+                <label class="field-label" for="ans-q5-cls">5a. Các kết quả bất thường có ý nghĩa, nhận định và việc cần làm tiếp</label>
+                <textarea id="ans-q5-cls" class="textarea-control" oninput="saveAnswer('q5_cls', this.value)"></textarea>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="ans-q5-cd">5b. Chẩn đoán xác định đầy đủ (bệnh chính, vị trí, mức độ/biến chứng, vấn đề phối hợp) &amp; dữ kiện then chốt</label>
+                <textarea id="ans-q5-cd" class="textarea-control" oninput="saveAnswer('q5_cd', this.value)"></textarea>
+              </div>
+              <div id="rubric-q5" class="rubric-box hidden"></div>
+            </article>
+
+            <!-- Q6 -->
+            <article class="q-card">
+              <div class="q-header">
+                <div>
+                  <span class="chip" data-status="info">Câu 6 · 0,5 điểm</span>
+                  <h3 class="case-title" id="q6-dynamic-title">Tiêu chuẩn chẩn đoán &amp; phân độ chuyên biệt</h3>
+                </div>
+                <div class="hint-controls">
+                  <button type="button" class="btn btn-subtle" onclick="toggleHint('q6', 1)">Gợi ý Cấp 1</button>
+                  <button type="button" class="btn btn-subtle" onclick="toggleHint('q6', 2)">Gợi ý Cấp 2</button>
+                </div>
+              </div>
+              <div id="hint-q6-1" class="callout hidden"></div>
+              <div id="hint-q6-2" class="callout hidden" data-level="2"></div>
+              <div class="field-group">
+                <label class="field-label" for="ans-q6-score">Đối chiếu từng tiêu chuẩn với dữ kiện người bệnh, kết luận phân độ và lý do</label>
+                <textarea id="ans-q6-score" class="textarea-control" oninput="saveAnswer('q6_score', this.value)"></textarea>
+              </div>
+              <div id="rubric-q6" class="rubric-box hidden"></div>
+            </article>
+
+            <!-- Q7 -->
+            <article class="q-card">
+              <div class="q-header">
+                <div>
+                  <span class="chip" data-status="info">Câu 7 · 1,5 điểm</span>
+                  <h3 class="case-title">Ghi diễn tiến theo SOAP — Hậu phẫu ngày 1</h3>
+                </div>
+                <div class="hint-controls">
+                  <button type="button" class="btn btn-subtle" onclick="toggleHint('q7', 1)">Gợi ý Cấp 1</button>
+                  <button type="button" class="btn btn-subtle" onclick="toggleHint('q7', 2)">Gợi ý Cấp 2</button>
+                </div>
+              </div>
+              <div id="hint-q7-1" class="callout hidden"></div>
+              <div id="hint-q7-2" class="callout hidden" data-level="2"></div>
+              <div class="sub-grid">
+                <div class="field-group">
+                  <label class="field-label" for="ans-q7-s">S (Subjective — lời kể thay đổi, trung tiện, ăn, tiểu, câu hỏi NB)</label>
+                  <textarea id="ans-q7-s" class="textarea-control" oninput="saveAnswer('q7_s', this.value)"></textarea>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="ans-q7-o">O (Objective — sinh hiệu, khám trọng tâm, vết mổ/dẫn lưu, CLS mới)</label>
+                  <textarea id="ans-q7-o" class="textarea-control" oninput="saveAnswer('q7_o', this.value)"></textarea>
+                </div>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="ans-q7-ap">A &amp; P (Assessment &amp; Plan — viết theo từng vấn đề ưu tiên: nhận định, CLS, điều trị, theo dõi ngưỡng báo, giải thích)</label>
+                <textarea id="ans-q7-ap" class="textarea-control" style="min-height: 150px;" oninput="saveAnswer('q7_ap', this.value)"></textarea>
+              </div>
+              <div>
+                <div class="field-label" style="margin-bottom: var(--space-xs);">Bảng tự kiểm chất lượng phiếu SOAP (PDQI-9 rút gọn)</div>
+                <div class="pdqi-grid" id="pdqi-checklist"></div>
+              </div>
+              <div id="rubric-q7" class="rubric-box hidden"></div>
+            </article>
+          </div>
+
+          <!-- ACTION BAR -->
+          <div class="action-footer">
+            <div class="hint-controls">
+              <button type="button" class="btn btn-primary" onclick="copyForAI()">
+                <i data-lucide="copy" aria-hidden="true"></i> Copy Toàn bộ Bài làm để AI Chấm
+              </button>
+              <button type="button" class="btn btn-outline" id="btn-toggle-rubric" onclick="toggleRubrics()">
+                <i data-lucide="book-open-check" aria-hidden="true"></i> Xem Đáp án Mẫu &amp; Thang điểm Chi tiết
+              </button>
+              <button type="button" class="btn btn-danger" id="btn-clear-case" onclick="clearCaseAnswers(this)">Xóa bài làm ca này</button>
+            </div>
+            <span class="inline-msg" id="action-feedback" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<api-shim></api-shim>
+<script>
+const CASES = [
+  {
+    id: 'c1',
+    code: 'ĐỀ 01 · GAN MẬT',
+    group: 'ganmat',
+    difficulty: 'Cơ bản',
+    title: 'Viêm túi mật cấp do sỏi kẹt cổ túi mật (TG18)',
+    summary: 'Nữ 16 tuổi, đau hạ sườn phải sau ăn đồ chiên, sốt 38,1 °C, đề kháng nhẹ hạ sườn phải.',
+    q6Title: 'Tiêu chuẩn chẩn đoán và phân độ viêm túi mật cấp theo Tokyo Guidelines 2018 (TG18)',
+    partA: {
+      intro: 'Bệnh nhân nữ, 16 tuổi, nhập cấp cứu lúc 07 giờ 45 ngày 23/09/2026 vì đau bụng hạ sườn phải và nôn.',
+      history: 'Từ 01 giờ sáng (sau bữa tối ăn gà rán lúc 22 giờ), đau âm ỉ tăng dần thượng vị rồi khu trú hạ sườn phải, mức 7/10, lan lên vai phải. Nôn 2 lần ra thức ăn và dịch vàng đắng, không đỡ đau. Tự uống 1 viên paracetamol 500 mg lúc 04 giờ không giảm.',
+      exam: 'Lúc 08 giờ 00: Tỉnh, nằm yên, ngại cử động. T° 38,1 °C, M 102 l/p, HA 114/72 mmHg, NT 20 l/p, SpO₂ 99% khí trời. Niêm mạc hơi khô, CRT 2 giây. Bụng không chướng, thành bụng dày. Ấn đau khu trú hạ sườn phải, đề kháng nhẹ tại đây; thượng vị ấn tức nhẹ. Không co cứng, không phản ứng phúc mạc lan tỏa. Tim đều, phổi trong.'
+    },
+    partB: {
+      extraExam: 'Hỏi thêm (08h20): 2 tháng trước có 2 đợt đau tương tự sau ăn đồ chiên tự hết sau 1–2 giờ. Không vàng da, nước tiểu vàng trong, phân vàng. Kinh cuối cách 18 ngày đều. Mẹ cắt túi mật vì sỏi năm 40 tuổi; gia đình không thiếu máu/thalassemia. Uống 100 mL nước lúc 05h, tiểu 250 mL/6h. Khám thêm: Murphy (+), không vàng mắt/da, rung thận (-), không sờ thấy túi mật.',
+      labs: [
+        { name: 'Bạch cầu / Neutrophil', val: '14,6 G/L / 84%', ref: '4,0–10,0 G/L', pos: 88, bandStart: 20, bandWidth: 40, abnormal: true },
+        { name: 'CRP', val: '56 mg/L', ref: '< 5 mg/L', pos: 85, bandStart: 0, bandWidth: 25, abnormal: true },
+        { name: 'Hemoglobin / Tiểu cầu', val: '12,8 g/dL / 285 G/L', ref: '12–15 / 150–450', pos: 50, bandStart: 25, bandWidth: 50, abnormal: false },
+        { name: 'Bilirubin TP / TT', val: '14 / 3 µmol/L', ref: '< 17 / < 5 µmol/L', pos: 55, bandStart: 0, bandWidth: 70, abnormal: false },
+        { name: 'AST / ALT / ALP / GGT', val: '26 / 28 / 90 / 24 U/L', ref: '<40 / <40 / 40-120 / <50', pos: 45, bandStart: 15, bandWidth: 65, abnormal: false },
+        { name: 'Lipase / Creatinine', val: '32 U/L / 62 µmol/L', ref: '< 60 / 44–80', pos: 48, bandStart: 15, bandWidth: 60, abnormal: false },
+        { name: 'β-hCG máu', val: 'Âm tính', ref: 'Âm tính', pos: 30, bandStart: 0, bandWidth: 60, abnormal: false }
+      ],
+      imaging: 'Siêu âm bụng (08h40): Túi mật căng ngang 4,5 cm. Sỏi 13 mm kẹt cổ túi mật không di động, có bóng lưng. Thành túi mật dày 4,8 mm, tăng tưới máu Doppler. Dịch quanh túi mật dày 4 mm. Dấu Murphy siêu âm (+). OMC 4 mm, đường mật trong gan không dãn.',
+      postop: 'Ngày 24/09/2026 lúc 07h00 — Hậu phẫu ngày 1 PTNS cắt túi mật (túi mật viêm phù nề, sỏi kẹt cổ, không dẫn lưu, 1 liều kháng sinh trước mổ). Em kể: đau vết mổ 3/10 (tối qua 6/10), mỏi vai phải nhẹ, hết buồn nôn, đã trung tiện, ăn cháo được, tự tiểu, ngủ được. Mẹ hỏi khi nào về và kiêng ăn gì. Khám: T° 37,3 °C, M 82 l/p, HA 112/70 mmHg, NT 18 l/p, SpO₂ 99%. Bụng mềm, 4 lỗ trocar khô. BC sáng nay 9,8 G/L, Bilirubin TP 12 µmol/L. Đang uống paracetamol mỗi 6h, đã đi lại.'
+    },
+    hints: {
+      q1: [
+        'Tách bạch lời kể của bệnh nhân (S) với dấu hiệu bác sĩ đo/sờ thấy (O). Với nữ 16 tuổi đau HSP cần hỏi thêm gì về kinh nguyệt, vàng da và tiền căn sỏi gia đình?',
+        'Cơ năng: đau thượng vị → HSP lan vai phải, nôn. Thực thể: ấn đau HSP, đề kháng nhẹ HSP. Hỏi: hội chứng tắc mật, kinh cuối, tiền căn cơn đau quặn mật. Khám: nghiệm pháp Murphy, vàng củng mạc.'
+      ],
+      q2: [
+        'Sắp xếp vấn đề cấp tính đe dọa trước: hội chứng nhiễm trùng, đau bụng cấp HSP khu trú, mất nước nhẹ. Biện luận phân biệt với tạng liền kề vùng HSP và nguyên nhân sản phụ khoa.',
+        'Sơ bộ: Viêm túi mật cấp nghi do sỏi. Phân biệt: Viêm ruột thừa cấp (đau có thể cao dưới gan), Viêm tụy cấp (đau thượng vị, nôn nhiều). Giải phẫu: sỏi kẹt cổ túi mật/ống túi mật gây ứ trệ và kích thích phúc mạc vùng vai phải qua dây thần kinh hoành (C3–C5).'
+      ],
+      q3: [
+        'Hình ảnh học nào là đầu tay cho bệnh lý đường mật túi mật, không tia xạ ở nữ 16 tuổi? Đừng quên loại trừ thai kỳ ở nữ tuổi sinh sản.',
+        'Siêu âm bụng (đầu tay, độ nhạy cao), Công thức máu, CRP, Sinh hóa gan mật (Bilirubin, AST/ALT, ALP/GGT), Lipase, β-hCG. Tránh chụp CT bụng cản quang ngay khi chưa làm siêu âm và chưa loại trừ có thai.'
+      ],
+      q4: [
+        'Báo cáo ngắn gọn đủ 5 chữ cái ISBAR: nêu sinh hiệu bất thường (T 38,1 °C, M 102) và đề xuất nhịn ăn, bù dịch, xét nghiệm cấp cứu.',
+        'I: SV Y3 báo BN nữ 16t. S: Đau HSP 7/10, sốt 38,1 °C, M 102. B: Khởi phát sau ăn chiên, đề kháng nhẹ HSP. A: TD Viêm túi mật cấp. R: Nhịn ăn, đường truyền TM bù dịch, giảm đau, đề nghị siêu âm + β-hCG.'
+      ],
+      q5: [
+        'Gom nhóm xét nghiệm viêm, đánh giá đường mật chính (OMC 4mm, Bilirubin bình thường) và kết hợp lâm sàng để ra chẩn đoán xác định đầy đủ 4 thành phần.',
+        'BC 14,6 G/L (Neu 84%), CRP 56 mg/L (viêm cấp), siêu âm sỏi 13mm kẹt cổ, thành 4,8mm, dịch quanh túi mật. Chẩn đoán: Viêm túi mật cấp mức độ nhẹ (Grade I theo TG18) do sỏi kẹt cổ túi mật, chưa biến chứng tắc mật.'
+      ],
+      q6: [
+        'TG18 gồm 3 nhóm tiêu chuẩn A (Viêm tại chỗ), B (Viêm toàn thân), C (Hình ảnh học). Kiểm tra các tiêu chuẩn độ II/III để phân độ.',
+        'A (+): Murphy (+), ấn đau/đề kháng HSP. B (+): Sốt 38,1 °C, CRP 56, BC 14,6. C (+): Thành 4,8mm, dịch quanh TM, sỏi kẹt cổ. Chẩn đoán xác định (A+B+C). Độ I (nhẹ) vì BC < 18 G/L, thời gian < 72h, không suy tạng.'
+      ],
+      q7: [
+        'Đảm bảo nguyên tắc viết SOAP theo vấn đề (A/P tách riêng vấn đề hậu phẫu chính và tư vấn xuất viện). Kiểm tra không đưa xét nghiệm vào S.',
+        'S: Giảm đau (3/10), mỏi vai phải do CO₂ bơm hơi, trung tiện (+), ăn cháo (+), mẹ hỏi xuất viện & ăn uống. O: M 82, T 37,3 °C, vết mổ khô, BC giảm 14,6→9,8 G/L. A: HP1 PTNS cắt TM ổn định. P: Theo dõi dấu nhiễm trùng/chảy máu, tiếp giảm đau uống, vận động sớm, giải thích chế độ ăn ít mỡ tạm thời.'
+      ]
+    },
+    rubric: {
+      q1: '<strong>1a (0,5đ):</strong> Cơ năng (đau thượng vị chuyển HSP 7/10 lan vai phải, nôn 2 lần không giảm đau); Thực thể (nằm yên, thành bụng dày, ấn đau khu trú HSP, đề kháng nhẹ HSP, thượng vị ấn tức nhẹ, không phản ứng phúc mạc lan tỏa); Sinh tồn/toàn thân (T 38,1 °C, M 102 l/p, HA 114/72, NT 20, SpO₂ 99%, niêm hơi khô).<br><strong>1b (0,5đ):</strong> Hỏi 3 (hội chứng vàng da tắc mật, kinh cuối/nguy cơ có thai, tiền căn đau HSP tái diễn/bệnh tán huyết gia đình); Khám 2 (nghiệm pháp Murphy để xác định viêm túi mật; vàng da/củng mạc hoặc rung thận để loại trừ tắc mật/thận phải).',
+      q2: '<strong>2a (1,0đ):</strong> 1. Đau bụng cấp vùng HSP có đề kháng nhẹ; 2. Hội chứng đáp ứng viêm/nhiễm trùng (T 38,1 °C, M 102); 3. Mất nước nhẹ (nôn, niêm khô); 4. Nguy cơ thai kỳ ở nữ 16 tuổi cần loại trừ.<br><strong>2b (1,0đ):</strong> Sơ bộ: Viêm túi mật cấp do sỏi. Phân biệt 1: Viêm ruột thừa cấp (đau thượng vị khu trú phải, sốt, nôn — nhất là ruột thừa dưới gan). Phân biệt 2: Viêm tụy cấp (khởi phát sau bữa ăn nhiều mỡ, đau thượng vị, nôn nhiều). Giải thích lan vai phải: kích thích cơ hoành qua thần kinh hoành (C3–C5).',
+      q3: '<strong>CLS (0,5đ):</strong> Đầu tay: Siêu âm bụng (khảo sát túi mật, sỏi, OMC). Máu: CTM, CRP, Bilirubin TP/TT, AST/ALT, ALP/GGT, Lipase, Ure/Creatinine/Điện giải đồ, β-hCG máu. Lưu ý: nhịn ăn chuẩn bị mổ, không chụp CT bụng khi chưa loại trừ thai và chưa siêu âm.',
+      q4: '<strong>ISBAR (0,5đ):</strong> Đủ 5 phần rõ ràng, nêu đúng sinh hiệu sốt 38,1 °C, mạch 102, tình trạng đề kháng HSP, định hướng viêm túi mật cấp và đề nghị nhịn ăn, bù dịch, giảm đau, siêu âm cấp cứu.',
+      q5: '<strong>5a (0,75đ):</strong> BC 14,6 G/L (Neu 84%) & CRP 56 mg/L → đáp ứng viêm cấp do vi khuẩn; Siêu âm sỏi 13mm kẹt cổ, thành 4,8mm, dịch quanh TM → viêm túi mật cấp do tắc nghẽn; Bilirubin & men gan, Lipase, OMC 4mm bình thường → loại trừ tắc mật và viêm tụy cấp; β-hCG (-) → an toàn phẫu thuật.<br><strong>5b (0,75đ):</strong> Viêm túi mật cấp mức độ nhẹ (Grade I – TG18) do sỏi kẹt cổ túi mật, chưa biến chứng tắc mật/viêm phúc mạc.',
+      q6: '<strong>TG18 (0,5đ):</strong> A. Viêm tại chỗ (Murphy +, ấn đau/đề kháng HSP) → Đạt. B. Viêm toàn thân (Sốt 38,1 °C, CRP 56 mg/L, BC 14,6 G/L) → Đạt. C. Hình ảnh học (Thành dày 4,8mm, dịch quanh TM 4mm, sỏi kẹt cổ, Murphy siêu âm +) → Đạt. Kết luận: Chẩn đoán xác định (A+B+C), Độ I (nhẹ) do không có suy tạng (độ III) và không có BC ≥18 G/L, khối sờ thấy, >72h hay hoại tử (độ II).',
+      q7: '<strong>SOAP HP1 (1,5đ):</strong> S: Đau vết mổ giảm 6/10→3/10, mỏi vai phải nhẹ, hết nôn, đã trung tiện, ăn cháo, tự tiểu, mẹ hỏi ngày về & kiêng ăn. O: M 82, HA 112/70, T 37,3 °C, NT 18, SpO₂ 99%, bụng mềm, 4 vết mổ khô, BC giảm 14,6→9,8 G/L, Bilirubin 12 µmol/L. A/P: (1) Hậu phẫu ngày 1 PTNS cắt TM tiến triển thuận lợi — tiếp paracetamol, theo dõi sốt/đau tăng/vàng da, có thể xuất viện trong 24h nếu ổn; (2) Giải thích mỏi vai do khí CO₂ tồn dư, không cần kiêng tuyệt đối nhưng ăn giảm dầu mỡ 2–4 tuần đầu.'
+    }
+  },
+  {
+    id: 'c2',
+    code: 'ĐỀ 02 · GAN MẬT',
+    group: 'ganmat',
+    difficulty: 'Nâng cao',
+    title: 'Viêm đường mật cấp do sỏi ống mật chủ (Charcot / Reynolds)',
+    summary: 'Nam 64 tuổi, đau HSP dữ dội, sốt 39,4 °C rét run, vàng da sậm, mạch 118 l/p, HA 86/54 mmHg.',
+    q6Title: 'Tiêu chuẩn chẩn đoán và phân độ viêm đường mật cấp theo TG18 & Tam chứng Charcot / Ngũ chứng Reynolds',
+    partA: {
+      intro: 'Bệnh nhân nam, 64 tuổi, nhập cấp cứu lúc 19 giờ 00 vì sốt cao lạnh run và đau bụng vùng thượng vị – hạ sườn phải.',
+      history: 'Cách nhập viện 18 giờ, đột ngột đau quặn vùng thượng vị lệch phải lan ra sau lưng, kéo dài liên tục, mức 8/10. Sau đau 4 giờ, bệnh nhân lên cơn sốt cao kèm rét run, vã mồ hôi. Sáng nay người nhà thấy mắt bệnh nhân vàng, nước tiểu sậm màu như nước trà đặc. Buồn nôn nhiều, ăn uống kém.',
+      exam: 'Lúc 19 giờ 10: Bệnh nhân lừ đừ, tiếp xúc chậm nhưng còn trả lời đúng tên tuổi. Da và củng mạc vàng rõ. T° 39,4 °C, M 118 l/p nhỏ, HA 86/54 mmHg, NT 24 l/p, SpO₂ 96% khí trời. Chi ấm nhẹ, CRT 3 giây. Bụng mềm, không chướng, ấn đau nhiều hạ sườn phải và thượng vị, đề kháng nhẹ vùng thượng vị – HSP, gan mấp mé bờ sườn.'
+    },
+    partB: {
+      extraExam: 'Hỏi thêm: Tiền căn mổ cắt túi mật mở cách 10 năm do sỏi. Không uống rượu, không truyền máu. Tiểu ít 120 mL trong 8 giờ qua. Khám thêm: Bầm máu hoặc xuất huyết dưới da (-), cầu bàng quang (-), phổi không ran.',
+      labs: [
+        { name: 'Bạch cầu / Neutrophil', val: '19,8 G/L / 91%', ref: '4,0–10,0 G/L', pos: 94, bandStart: 20, bandWidth: 35, abnormal: true },
+        { name: 'CRP / Procalcitonin', val: '165 mg/L / 12 ng/mL', ref: '< 5 / < 0,5', pos: 95, bandStart: 0, bandWidth: 20, abnormal: true },
+        { name: 'Tiểu cầu', val: '92 G/L', ref: '150–450 G/L', pos: 14, bandStart: 25, bandWidth: 55, abnormal: true },
+        { name: 'Bilirubin TP / TT', val: '128 / 96 µmol/L', ref: '< 17 / < 5 µmol/L', pos: 92, bandStart: 0, bandWidth: 25, abnormal: true },
+        { name: 'AST / ALT / ALP / GGT', val: '142 / 168 / 380 / 420 U/L', ref: '<40 / <40 / 40-120 / <50', pos: 88, bandStart: 10, bandWidth: 30, abnormal: true },
+        { name: 'Creatinine / INR', val: '168 µmol/L / 1,45', ref: '62–106 / 0,8–1,2', pos: 84, bandStart: 20, bandWidth: 35, abnormal: true }
+      ],
+      imaging: 'Siêu âm bụng tại giường (19h30): Đã cắt túi mật. Đường mật trong gan 2 bên dãn nhẹ–vừa. Ống mật chủ dãn 14 mm, đoạn cuối có sỏi cản âm kích thước 11 mm kèm bóng lưng. Không dịch ổ bụng.',
+      postop: 'Ngày thứ 2 sau dẫn lưu đường mật qua nội soi mật tụy ngược dòng (ERCP + cắt cơ vòng Oddi lấy sỏi + đặt stent OMC) kèm kháng sinh TM và vận mạch đã ngưng. Sáng 07h00: Bệnh nhân tỉnh táo hoàn toàn, hết rét run, đau HSP chỉ còn 2/10, đã trung tiện và uống sữa được, tự đi tiểu 1.400 mL/24h. M 84 l/p, HA 122/76 mmHg, T° 37,4 °C, NT 18 l/p, SpO₂ 98%. Vàng mắt giảm nhẹ. BC giảm 19,8→11,4 G/L, Bilirubin TP 78 µmol/L, Creatinine 98 µmol/L.'
+    },
+    hints: {
+      q1: [
+        'Nhận diện ngay hội chứng tam chứng/ngũ chứng cấp cứu đường mật. Cần hỏi thêm yếu tố nguy cơ tắc mật trước đó và đánh giá nước tiểu khi tụt huyết áp.',
+        'Cơ năng: đau thượng vị-HSP, sốt rét run, tiểu sậm. Thực thể: vàng da/củng mạc, lừ đừ, ấn đau HSP. Sinh tồn: sốt 39,4 °C, M 118, HA 86/54 (sốc). Hỏi: tiền căn sỏi/mổ mật, lượng nước tiểu, dùng thuốc chống đông.'
+      ],
+      q2: [
+        'Ưu tiên số 1 là sốc nhiễm khuẩn đường mật đe dọa tính mạng trước khi tìm nguyên nhân sỏi hay u.',
+        'Vấn đề 1: Sốc nhiễm khuẩn (HA 86/54, M 118, lừ đừ, sốt 39,4 °C); 2: Hội chứng vàng da tắc mật sau gan + nhiễm trùng (Tam chứng Charcot → Ngũ chứng Reynolds). Phân biệt: Viêm túi mật cấp, Áp xe gan nhiễm trùng, Viêm tụy cấp.'
+      ],
+      q3: [
+        'Bệnh nhân đang tụt huyết áp: cần cận lâm sàng nào tại giường? Thứ tự siêu âm trước hay CT/MRCP trước? Có nên chụp ERCP chỉ để chẩn đoán không?',
+        'Cấy máu trước kháng sinh, CTM, Procalcitonin/CRP, Sinh hóa gan mật, Đông máu (INR), Chức năng thận, Lactate. Hình ảnh học: Siêu âm bụng tại giường đầu tay. Lưu ý: không chuyển đi chụp CT/MRCP khi huyết động chưa ổn định; ERCP là thủ thuật can thiệp giải áp điều trị chứ không dùng đơn thuần chẩn đoán.'
+      ],
+      q4: [
+        'Báo động cấp cứu Ngoại – Hồi sức ngay theo ISBAR vì có dấu hiệu Ngũ chứng Reynolds.',
+        'I: SV Y3 báo BN nam 64t. S: Đang tụt HA 86/54, M 118, sốt 39,4 °C, lừ đừ. B: Đau HSP + vàng da (Ngũ chứng Reynolds). A: TD Sốc nhiễm khuẩn đường mật do sỏi OMC. R: Hồi sức dịch truyền, thở oxy, cấy máu + kháng sinh TM phổ rộng sớm và hội chẩn giải áp đường mật cấp cứu (ERCP/PTBD).'
+      ],
+      q5: [
+        'Phân tích rối loạn chức năng đa cơ quan (tiểu cầu giảm, creatinine tăng, rối loạn đông máu) và hình ảnh sỏi OMC trên siêu âm.',
+        'BC 19,8 G/L, CRP 165, PCT 12 (nhiễm khuẩn huyết nặng); Bilirubin TT ưu thế 96/128, ALP/GGT tăng mạnh (tắc mật sau gan); Tiểu cầu 92, Creatinine 168, INR 1,45 (rối loạn chức năng cơ quan). Chẩn đoán: Viêm đường mật cấp mức độ nặng (Grade III) do sỏi OMC biến chứng sốc nhiễm khuẩn.'
+      ],
+      q6: [
+        'Đối chiếu 3 nhóm A (Viêm toàn thân), B (Ứ mật), C (Hình ảnh học) của TG18 và phân độ dựa trên rối loạn chức năng cơ quan.',
+        'A (+): Sốt 39,4 °C rét run, BC 19,8 G/L, CRP 165. B (+): Vàng da, Bilirubin 128, ALP/GGT tăng. C (+): OMC dãn 14mm + sỏi 11mm. Đạt Ngũ chứng Reynolds (Charcot + tụt HA + lừ đừ). Grade III (nặng) theo TG18 vì có suy tim mạch (HA tụt), thần kinh (lừ đừ), thận (Cre 168), huyết học (TC 92).'
+      ],
+      q7: [
+        'Viết SOAP ngày 2 sau can thiệp ERCP giải áp: tách rõ vấn đề nhiễm khuẩn đường mật đang thoái lui, suy thận cấp trước/tại thận hồi phục, và kế hoạch rút/theo dõi stent.',
+        'S: Tỉnh, hết rét run, đau 2/10, ăn uống được, tiểu 1,4 L. O: Sinh hiệu ổn (M 84, HA 122/76, T 37,4 °C), BC & Bilirubin & Creatinine giảm rõ. A/P: (1) Viêm đường mật cấp sau giải áp ERCP đáp ứng tốt — tiếp tục đủ liệu trình kháng sinh; (2) Theo dõi tắc stent/tái sốt; (3) Hẹn tái khám nội soi rút stent.'
+      ]
+    },
+    rubric: {
+      q1: '<strong>1a (0,5đ):</strong> Cơ năng (đau thượng vị–HSP 8/10, sốt rét run, tiểu sậm màu, buồn nôn); Thực thể (lừ đừ, vàng da/củng mạc, ấn đau + đề kháng nhẹ HSP–thượng vị); Sinh tồn/toàn thân (T 39,4 °C, M 118, HA 86/54, NT 24, CRT 3s).<br><strong>1b (0,5đ):</strong> Hỏi 3 (tiền căn sỏi/phẫu thuật đường mật, lượng nước tiểu/giờ, thuốc đang dùng/dị ứng); Khám 2 (dấu xuất huyết/phản ứng phúc mạc toàn thể; đánh giá tưới máu/nước tiểu đặt thông tiểu theo dõi).',
+      q2: '<strong>2a (1,0đ):</strong> 1. Sốc nhiễm khuẩn / Tụt huyết áp + rối loạn tri giác; 2. Ngũ chứng Reynolds (đau HSP + sốt rét run + vàng da + tụt HA + lừ đừ); 3. Nguy cơ tổn thương thận cấp (tiểu ít).<br><strong>2b (1,0đ):</strong> Sơ bộ: Viêm đường mật cấp biến chứng sốc nhiễm khuẩn do sỏi OMC. Phân biệt 1: Áp xe gan nhiễm trùng (sốt, đau HSP, nhưng ít vàng da tắc mật điển hình). Phân biệt 2: Viêm túi mật cấp biến chứng (nếu còn túi mật — nhưng ít gây vàng da nặng). Cơ chế: tắc nghẽn OMC làm tăng áp lực đường mật → vi khuẩn đường ruột trào ngược vào tĩnh mạch gan gây nhiễm khuẩn huyết.',
+      q3: '<strong>CLS (0,5đ):</strong> CTM, CRP/PCT, cấy máu 2 mẫu trước kháng sinh, Bilirubin TP/TT, AST/ALT/ALP/GGT, Ure/Cre/ĐGĐ, Đông máu (PT/INR), Lactate. Hình ảnh: Siêu âm bụng tại giường đầu tay. Chống chỉ định: Không chuyển BN đi chụp CT/MRI khi huyết động chưa ổn; ERCP chỉ định điều trị giải áp chứ không dùng đơn thuần chẩn đoán.',
+      q4: '<strong>ISBAR (0,5đ):</strong> Báo ngay bác sĩ trực cấp cứu/Ngoại. Nêu rõ Ngũ chứng Reynolds (HA 86/54, M 118, T 39,4 °C, lừ đừ), đề nghị hồi sức dịch + vận mạch nếu cần, kháng sinh TM sớm sau cấy máu và chuẩn bị giải áp đường mật khẩn (ERCP).',
+      q5: '<strong>5a (0,75đ):</strong> BC 19,8, CRP 165, PCT 12 (nhiễm khuẩn huyết); Bilirubin 128/96, ALP/GGT tăng (tắc mật sau gan); Tiểu cầu 92, Creatinine 168, INR 1,45 (suy đa cơ quan do nhiễm khuẩn); Siêu âm thấy OMC 14mm + sỏi 11mm (nguyên nhân tắc nghẽn).<br><strong>5b (0,75đ):</strong> Viêm đường mật cấp mức độ nặng (Grade III – TG18) do sỏi ống mật chủ tái phát, biến chứng sốc nhiễm khuẩn và rối loạn chức năng đa cơ quan.',
+      q6: '<strong>TG18 (0,5đ):</strong> A. Viêm toàn thân (sốt >38°C, BC >10, CRP tăng) → Đạt. B. Ứ mật (vàng da, Bilirubin ≥34,2, men ứ mật tăng) → Đạt. C. Hình ảnh (dãn OMC 14mm + sỏi 11mm) → Đạt. Phân độ: Grade III (nặng) vì có rối loạn tim mạch (HA tụt cần hồi sức), thần kinh (lừ đừ), thận (Cre 168), huyết học (TC < 100).',
+      q7: '<strong>SOAP (1,5đ):</strong> S: Tỉnh táo, hết rét run, đau 2/10, ăn uống nhẹ được, tiểu 1.400 mL. O: M 84, HA 122/76 (đã ngưng vận mạch), T 37,4 °C, vàng mắt giảm; BC 11,4 G/L, Bilirubin 78, Creatinine 98. A/P: (1) Viêm đường mật cấp sau giải áp ERCP đáp ứng tốt — duy trì kháng sinh TM đủ ngày, theo dõi sốt/đau lại do tắc stent; (2) Chức năng thận hồi phục — duy trì uống nước đủ; (3) Hẹn tái khám nội soi kiểm tra rút stent.'
+    }
+  },
+  {
+    id: 'c3',
+    code: 'ĐỀ 03 · ỐNG TIÊU HÓA',
+    group: 'ongtieuhoa',
+    difficulty: 'Trung bình',
+    title: 'Viêm ruột thừa cấp vị trí bất thường (Sau phúc mạc / Dưới gan)',
+    summary: 'Nam 28 tuổi, đau âm ỉ vùng hông lưng và dưới sườn phải 24 giờ, tiểu rắt nhẹ, điểm McBurney ấn không đau rõ.',
+    q6Title: 'Áp dụng thang điểm Alvarado và AIR (Appendicitis Inflammatory Response) trong chẩn đoán viêm ruột thừa cấp',
+    partA: {
+      intro: 'Bệnh nhân nam, 28 tuổi, đến khám lúc 10 giờ 00 vì đau bụng bên phải âm ỉ tăng dần 24 giờ nay.',
+      history: 'Bắt đầu bằng cảm giác đầy tức thượng vị – quanh rốn, chán ăn và buồn nôn 1 lần. Sau khoảng 8 giờ, cơn đau chuyển sang vùng hông phải và dưới sườn phải, mức độ 6/10, đau tăng khi bước đi hoặc duỗi thẳng chân phải. Sáng nay bệnh nhân thấy hơi tiểu gắt nhẹ nhưng không tiểu máu, không sốt rét run, chưa đi tiêu.',
+      exam: 'Lúc 10 giờ 15: Tỉnh, vẻ mặt mệt, nằm hơi co nhẹ đùi phải. T° 37,9 °C, M 96 l/p, HA 120/76 mmHg, NT 18 l/p, SpO₂ 99%. Bụng không chướng. Ấn vùng hố chậu phải (McBurney) chỉ tức nhẹ, không đề kháng rõ; tuy nhiên ấn sâu vùng mạn sườn phải – hông phải và dưới bờ sườn phải thấy đau chói và có đề kháng thành bụng nhẹ. Dấu cơ thắt lưng chậu (Psoas) dương tính nhẹ.'
+    },
+    partB: {
+      extraExam: 'Hỏi thêm: Không tiền căn sỏi thận, không đau quặn lan xuống bìu, không rối loạn tiêu hóa hay tiêu chảy. Khám thêm: Rung thận phải âm tính, chạm thận âm tính, nghiệm pháp Murphy âm tính (ấn dưới bờ sườn phải vùng ngoài đường trung đòn mới đau nhiều). Khám lỗ thoát vị bẹn hai bên bình thường.',
+      labs: [
+        { name: 'Bạch cầu / Neutrophil', val: '15,2 G/L / 86%', ref: '4,0–10,0 G/L', pos: 88, bandStart: 20, bandWidth: 40, abnormal: true },
+        { name: 'CRP', val: '64 mg/L', ref: '< 5 mg/L', pos: 88, bandStart: 0, bandWidth: 25, abnormal: true },
+        { name: 'Tổng phân tích nước tiểu', val: 'BC (+) nhẹ, HC (-), Nitrit (-)', ref: 'Âm tính', pos: 60, bandStart: 0, bandWidth: 40, abnormal: true },
+        { name: 'Bilirubin / AST / ALT / Lipase', val: '11 µmol/L / 22 / 24 / 28 U/L', ref: 'Bình thường', pos: 40, bandStart: 15, bandWidth: 60, abnormal: false },
+        { name: 'Creatinine', val: '78 µmol/L', ref: '62–106 µmol/L', pos: 45, bandStart: 20, bandWidth: 60, abnormal: false }
+      ],
+      imaging: 'Siêu âm bụng: Túi mật bình thường, không sỏi, không dãn đài bể thận phải. Vùng hố chậu phải nhiều hơi, khó khảo sát ruột thừa. Chụp CT bụng có thuốc cản quang: Manh tràng nằm cao dưới gan, ruột thừa quặt ngược sau manh tràng – sau phúc mạc đầu hướng lên vùng hạ sườn phải, đường kính 11 mm, thành dày ngấm thuốc, thâm nhiễm mỡ quanh ruột thừa, không có sỏi thận/niệu quản.',
+      postop: 'Hậu phẫu ngày 1 PTNS cắt ruột thừa (trong mổ: ruột thừa sau manh tràng dưới gan viêm nung mủ chưa vỡ, đặt 1 ống dẫn lưu cạnh manh tràng). Sáng 07h00: Đau vết mổ 3/10, đã trung tiện, uống nước đường và ăn súp loãng tốt, tự tiểu trong. T° 37,2 °C, M 80 l/p, HA 118/74 mmHg, NT 18 l/p, SpO₂ 99%. Bụng mềm, 3 lỗ trocar khô; ống dẫn lưu ra 20 mL dịch hồng nhạt trong 24h. BC sáng nay 10,1 G/L.'
+    },
+    hints: {
+      q1: [
+        'Chú ý sự di chuyển cơn đau và dấu Psoas (+) dù điểm McBurney không đau rõ — đây là gợi ý giải phẫu quan trọng.',
+        'Cơ năng: đau thượng vị/quanh rốn chuyển mạn sườn phải, chán ăn, tiểu gắt nhẹ. Thực thể: co chân phải, dấu Psoas (+), đề kháng mạn sườn phải. Khám thêm: Murphy, rung thận, khám vùng bẹn.'
+      ],
+      q2: [
+        'Biện luận giải phẫu vì sao viêm ruột thừa lại đau hông phải/dưới gan và tiểu gắt nhẹ nhưng dấu McBurney âm tính giả.',
+        'Ruột thừa sau manh tràng/sau phúc mạc kích thích cơ thắt lưng chậu (Psoas +) và niệu quản phải (tiểu gắt, BC niệu nhẹ); đầu ruột thừa hướng dưới gan gây đau HSP dễ nhầm viêm túi mật hoặc cơn đau quặn thận.'
+      ],
+      q3: [
+        'Khi siêu âm có thể bị hơi che khuất ruột thừa sau manh tràng, phương tiện nào xác định chính xác vị trí bất thường?',
+        'CTM, CRP, Tổng phân tích nước tiểu, Sinh hóa gan mật + Creatinine. Hình ảnh: Siêu âm bụng hệ niệu & tiêu hóa đầu tay; nếu chưa thấy rõ ruột thừa → CT bụng có thuốc cản quang. Lưu ý không dùng thuốc giảm đau mạnh che lấp trước khi khám ngoại khoa hoàn chỉnh.'
+      ],
+      q4: [
+        'Trình bày ISBAR súc tích: nhấn mạnh triệu chứng kích thích phúc mạc khu trú vùng mạn sườn phải và dấu Psoas (+).',
+        'I: SV Y3 báo BN nam 28t. S: Đau chuyển mạn sườn phải 24h, sốt 37,9 °C, Psoas (+). B: Khởi phát quanh rốn, chán ăn, tiểu gắt nhẹ. A: TD Viêm ruột thừa cấp sau manh tràng/dưới gan (phân biệt sỏi niệu quản/túi mật). R: Nhịn ăn, CTM/CRP/TPTNT và siêu âm ± CT bụng.'
+      ],
+      q5: [
+        'Giải thích tại sao nước tiểu có bạch cầu (+) nhẹ mà không phải nhiễm khuẩn tiết niệu nguyên phát.',
+        'BC 15,2 G/L (Neu 86%), CRP 64 mg/L (viêm cấp); BC niệu (+) nhẹ do ruột thừa viêm nằm sát niệu quản sau phúc mạc kích thích; CT xác định ruột thừa 11mm dưới gan sau manh tràng. Chẩn đoán: Viêm ruột thừa cấp thể sau manh tràng – dưới gan giờ thứ 24 chưa biến chứng vỡ.'
+      ],
+      q6: [
+        'Tính cả hai thang điểm Alvarado (tổng 10 điểm) và AIR (tổng 12 điểm) theo dữ kiện người bệnh.',
+        'Alvarado: Đau chuyển (1) + Chán ăn (1) + Buồn nôn (1) + Ấn đau hố chậu/mạn sườn P (2) + Phản ứng dội/đề kháng (1) + Sốt ≥37,3 (1) + BC >10 (2) + Chuyển trái Neu >75% (1) = 10/10 (nguy cơ cao). AIR: Nôn (1) + Đau hố P (1) + Đề kháng nhẹ (1) + T <38,5 (0) + Neu ≥85% (2) + BC ≥15 (2) + CRP ≥50 (2) = 9/12 (nguy cơ cao).'
+      ],
+      q7: [
+        'Trong phần O hậu phẫu, đừng quên mô tả đầy đủ 4 thuộc tính của ống dẫn lưu (loại, vị trí, màu sắc, số lượng).',
+        'S: Đau 3/10, đã trung tiện, ăn lỏng, tự tiểu. O: Sinh hiệu ổn, vết mổ khô, ODL cạnh manh tràng ra 20 mL dịch hồng nhạt, BC giảm 15,2→10,1 G/L. A/P: HP1 ổn định, chăm sóc ODL và cân nhắc rút khi dịch < 20–30 mL/24h trong sạch, vận động sớm.'
+      ]
+    },
+    rubric: {
+      q1: '<strong>1a (0,5đ):</strong> Cơ năng (đau thượng vị/quanh rốn chuyển mạn sườn–hông phải 6/10, chán ăn, buồn nôn, tiểu gắt nhẹ); Thực thể (nằm co chân phải, McBurney tức nhẹ, ấn đau chói + đề kháng nhẹ mạn sườn phải, dấu Psoas +); Sinh tồn (T 37,9 °C, M 96, HA 120/76).<br><strong>1b (0,5đ):</strong> Hỏi 3 (tiền căn sỏi niệu, đau lan bẹn/bìu, tiền căn mổ bụng); Khám 2 (rung thận/chạm thận loại trừ thận–niệu quản; Murphy loại trừ viêm túi mật).',
+      q2: '<strong>2a (1,0đ):</strong> 1. Đau bụng cấp chuyển vị trí kèm đề kháng mạn sườn phải & dấu Psoas (+); 2. Hội chứng viêm cấp (sốt 37,9 °C, M 96); 3. Triệu chứng kích thích đường niệu (tiểu gắt nhẹ).<br><strong>2b (1,0đ):</strong> Sơ bộ: Viêm ruột thừa cấp vị trí sau manh tràng/dưới gan. Phân biệt 1: Cơn đau quặn thận phải / viêm thận bể thận cấp. Phân biệt 2: Viêm túi mật cấp. Cơ chế giải phẫu: ruột thừa sau phúc mạc tiếp xúc cơ Psoas (gây đau khi duỗi háng) và niệu quản phải (gây kích thích tiểu gắt), không tiếp xúc phúc mạc thành trước nên dấu McBurney âm tính giả.',
+      q3: '<strong>CLS (0,5đ):</strong> CTM, CRP, TPTNT, Sinh hóa gan mật & Creatinine. Hình ảnh: Siêu âm bụng trước để loại trừ sỏi thận/túi mật; CT bụng có cản quang khi siêu âm không thấy ruột thừa hoặc vị trí bất thường. Lưu ý: bù dịch trước chụp CT cản quang nếu nghi ngờ suy thận.',
+      q4: '<strong>ISBAR (0,5đ):</strong> Báo cáo đầy đủ I-S-B-A-R, nhấn mạnh tính chất đau di chuyển và Psoas (+), đề nghị nhịn ăn và chụp CT bụng nếu siêu âm âm tính giả.',
+      q5: '<strong>5a (0,75đ):</strong> BC 15,2 G/L, Neu 86%, CRP 64 mg/L (viêm cấp rõ); BC niệu (+) nhẹ nhưng Nitrit (-) (kích thích niệu quản lân cận do ruột thừa sau phúc mạc); CT thấy ruột thừa 11 mm sau manh tràng dưới gan thâm nhiễm mỡ.<br><strong>5b (0,75đ):</strong> Viêm ruột thừa cấp thể sau manh tràng – dưới gan giờ thứ 24, chưa biến chứng thủng/viêm phúc mạc toàn thể.',
+      q6: '<strong>Alvarado &amp; AIR (0,5đ):</strong> Alvarado đạt 9–10/10 (đau di chuyển, chán ăn, buồn nôn, ấn đau vùng ruột thừa, đề kháng, sốt, BC >10, Neu >75%) → Nguy cơ cao. AIR đạt 9/12 (nôn, đau hố P, đề kháng nhẹ, Neu ≥85%, BC ≥15, CRP ≥50) → Nguy cơ cao, chỉ định phẫu thuật.',
+      q7: '<strong>SOAP HP1 (1,5đ):</strong> S: Đau 3/10, đã trung tiện, ăn súp, tiểu tự chủ. O: M 80, HA 118/74, T 37,2 °C, bụng mềm, 3 lỗ trocar khô, ống dẫn lưu cạnh manh tràng ra 20 mL dịch hồng nhạt, BC 10,1 G/L. A/P: (1) HP1 PTNS cắt ruột thừa tiến triển tốt — tiếp tục vận động sớm, theo dõi dấu nhiễm trùng vết mổ/áp xe tồn lưu; (2) Theo dõi dẫn lưu <20 mL trong → rút dẫn lưu theo chỉ định.'
+    }
+  },
+  {
+    id: 'c4',
+    code: 'ĐỀ 04 · GAN MẬT TỤY',
+    group: 'ganmat',
+    difficulty: 'Trung bình',
+    title: 'Viêm tụy cấp do sỏi mật (Tiêu chuẩn Atlanta 2012 & BISAP)',
+    summary: 'Nữ 52 tuổi, đau thượng vị dữ dội xuyên ra sau lưng, nôn nhiều sau ăn tiệc, bụng chướng nhẹ, Lipase tăng gấp 15 lần.',
+    q6Title: 'Tiêu chuẩn chẩn đoán và phân độ viêm tụy cấp theo Atlanta sửa đổi 2012 & Thang điểm BISAP',
+    partA: {
+      intro: 'Bệnh nhân nữ, 52 tuổi, nhập cấp cứu lúc 06 giờ 30 vì đau thượng vị dữ dội và nôn liên tục.',
+      history: 'Sau ăn bữa tiệc nhiều dầu mỡ và uống 1 ly rượu vang tối qua lúc 21 giờ, bệnh nhân khởi phát đau thượng vị đột ngột tăng nhanh, mức 9/10, đau liên tục xuyên thẳng ra sau lưng, đỡ hơn khi ngồi gập người ra trước. Nôn 5 lần ra thức ăn rồi dịch mật xanh vàng, nôn xong không giảm đau. Không sốt rét run, trung tiện ít.',
+      exam: 'Lúc 06 giờ 45: Tỉnh, vật vã đau, vã mồ hôi. T° 37,6 °C, M 112 l/p, HA 102/68 mmHg, NT 22 l/p, SpO₂ 98%. Niêm mạc khô, mắt hơi trũng, CRT 2,5 giây. Bụng hơi chướng nhẹ vùng trên rốn, gõ vang vùng thượng vị, ấn đau nhiều thượng vị kèm đề kháng nhẹ trên rốn, nhu động ruột giảm (2 lần/phút). Không có dấu mất vùng đục trước gan.'
+    },
+    partB: {
+      extraExam: 'Hỏi thêm: Tiền căn biết có sỏi túi mật nhỏ cách 2 năm chưa mổ. Không uống rượu thường xuyên, không dùng corticoid hay thuốc hạ mỡ máu. Tiểu ít 100 mL trong 6 giờ qua. Khám thêm: Không vàng da rõ, không dấu Cullen hay Grey-Turner, phổi không ran, không có khối thoát vị nghẹt.',
+      labs: [
+        { name: 'Lipase / Amylase máu', val: '890 U/L / 640 U/L', ref: '< 60 / < 100 U/L', pos: 96, bandStart: 0, bandWidth: 20, abnormal: true },
+        { name: 'Bạch cầu / Hematocrit', val: '15,8 G/L / 46%', ref: '4–10 / 36–44%', pos: 88, bandStart: 20, bandWidth: 45, abnormal: true },
+        { name: 'CRP (lúc nhập viện)', val: '42 mg/L', ref: '< 5 mg/L', pos: 78, bandStart: 0, bandWidth: 25, abnormal: true },
+        { name: 'Bilirubin TP / AST / ALT', val: '38 µmol/L / 185 / 210 U/L', ref: '<17 / <40 / <40', pos: 85, bandStart: 0, bandWidth: 30, abnormal: true },
+        { name: 'Ure (BUN) / Creatinine', val: '8,2 mmol/L / 92 µmol/L', ref: '2,5–7,5 / 44–80', pos: 82, bandStart: 20, bandWidth: 45, abnormal: true },
+        { name: 'Calci toàn phần / Triglyceride', val: '2,18 / 1,6 mmol/L', ref: '2,1–2,6 / < 1,7', pos: 50, bandStart: 25, bandWidth: 50, abnormal: false }
+      ],
+      imaging: 'X-quang bụng đứng không sửa soạn: Không thấy liềm hơi dưới hoành, có quai ruột non canh gác dãn nhẹ vùng thượng vị. Siêu âm bụng: Túi mật có nhiều sỏi nhỏ kích thước 3–5 mm, thành không dày; OMC dãn nhẹ 7,5 mm nhưng đoạn cuối bị hơi che khuất; đầu tụy to phù nề giảm âm nhẹ, ít dịch quanh tụy.',
+      postop: 'Ngày thứ 3 điều trị nội khoa tích cực (bù dịch Ringer Lactate, giảm đau, nuôi ăn đường tiêu hóa sớm khi giảm đau) và ngày 1 sau PTNS cắt túi mật trì hoãn trong cùng đợt nhập viện (ERCP lấy bùn sỏi kẹt nhú Vater trước đó ổn định). Sáng 07h00: Đau thượng vị giảm còn 2/10, đau vết mổ 2/10, hết nôn, đã trung tiện, uống nước và ăn cháo loãng được. T° 37,1 °C, M 78 l/p, HA 120/76 mmHg, NT 18 l/p, SpO₂ 99%. Bụng mềm, ấn chỉ tức nhẹ thượng vị. BC 9,2 G/L, Ure 4,6 mmol/L, Bilirubin TP 18 µmol/L.'
+    },
+    hints: {
+      q1: [
+        'Đau thượng vị xuyên lưng, đỡ khi gập người kèm nôn không giảm đau là tam chứng kinh điển nào? Lưu ý tình trạng cô đặc máu và mất nước.',
+        'Cơ năng: đau thượng vị xuyên lưng, nôn 5 lần không đỡ đau. Thực thể: bụng chướng nhẹ trên rốn, ấn đau + đề kháng thượng vị, nhu động ruột giảm. Sinh tồn: M 112, HA 102/68, niêm khô. Hỏi: tiền căn sỏi mật, rượu, mỡ máu/thuốc.'
+      ],
+      q2: [
+        'Cần phân biệt với thủng tạng rỗng vì đều đau thượng vị dữ dội, nhưng khám bụng có điểm khác biệt gì? Tại sao lại có dấu hiệu mất nước?',
+        'Sơ bộ: Viêm tụy cấp (nghĩ do sỏi mật). Phân biệt 1: Thủng ổ loét dạ dày–tá tràng (bụng cứng như gỗ, mất vùng đục trước gan). Phân biệt 2: Nhồi máu cơ tim thành dưới / Vỡ phình ĐMC bụng. Cơ chế: sỏi nhỏ túi mật rơi xuống kẹt bóng Vater làm ứ dịch tụy và hoạt hóa men tụy sớm.'
+      ],
+      q3: [
+        'Lipase ưu thế hơn Amylase như thế nào? Có cần chụp CT bụng cản quang ngay trong 6 giờ đầu không nếu chẩn đoán đã rõ?',
+        'Lipase (đặc hiệu tụy cao hơn Amylase), CTM (Hct đánh giá cô đặc máu), Ure/Cre/ĐGĐ, Calci, Triglyceride, Men gan/Bilirubin, CRP, X-quang bụng đứng (loại trừ thủng tạng), Siêu âm bụng (tìm sỏi mật). Lưu ý: CT cản quang đánh giá hoại tử tụy chính xác nhất sau 48–72 giờ, không lạm dụng quá sớm khi chẩn đoán đã đủ.'
+      ],
+      q4: [
+        'Nhấn mạnh tình trạng tụt dịch/mạch nhanh 112 và cần bù dịch tĩnh mạch sớm + loại trừ thủng tạng rỗng.',
+        'I: SV Y3 báo BN nữ 52t. S: Đau thượng vị xuyên lưng 9/10, nôn nhiều, M 112, HA 102/68. B: Khởi phát sau ăn nhiều mỡ. A: TD Viêm tụy cấp mức độ trung bình/mất nước, phân biệt thủng DD-TT. R: Nhịn ăn, truyền dịch đẳng trương tích cực, giảm đau, làm Lipase/men gan/X-quang & siêu âm.'
+      ],
+      q5: [
+        'ALT tăng > 3 lần (> 150 U/L) ở bệnh nhân viêm tụy cấp gợi ý nguyên nhân gì? Hct 46% và Ure 8,2 nói lên điều gì?',
+        'Lipase 890 (>3× GHT) → xác định viêm tụy cấp; ALT 210 + Bilirubin 38 + sỏi nhỏ túi mật/OMC 7,5mm → nguyên nhân do sỏi mật; Hct 46% + Ure 8,2 → cô đặc máu và tổn thương thận chức năng do thiếu dịch, cần bù dịch Ringer Lactate theo mục tiêu.'
+      ],
+      q6: [
+        'Kiểm tra 2/3 tiêu chuẩn chẩn đoán và đối chiếu phân độ Atlanta sửa đổi 2012 (Nhẹ / Trung bình-nặng / Nặng) cùng BISAP.',
+        'Atlanta: Đạt 3/3 tiêu chuẩn (đau đặc hiệu + Lipase >3× + hình ảnh tụy phù nề). Phân độ tạm thời: Hiện chưa suy tạng dai dẳng >48h, nếu hồi sức đáp ứng tốt là Nhẹ (hoặc Trung bình-nặng nếu có suy thận thoáng qua <48h/tụ dịch). BISAP = 1/5 (BUN > 8,9? 8,2 mmol/L ≈ 23 mg/dL → chưa vượt 25 mg/dL, M 112 + NT 22 + BC 15,8 đạt SIRS = 1đ; tuổi ≤60, không lơ mơ, không tràn dịch màng phổi → BISAP 1 điểm, nguy cơ tử vong thấp).'
+      ],
+      q7: [
+        'Đánh giá sự hồi phục của cả viêm tụy cấp (hết nôn, ăn lại đường miệng, Ure về bình thường) và hậu phẫu cắt túi mật dự phòng tái phát.',
+        'S: Đau giảm 2/10, trung tiện (+), ăn cháo được. O: Sinh hiệu ổn, bụng mềm, vết mổ khô, BC 9,2, Ure 4,6, Bilirubin 18. A/P: Viêm tụy cấp do sỏi đã giải quyết nguyên nhân (ERCP + cắt TM) ổn định — tiếp tục cho ăn tăng dần ít béo, theo dõi dấu đau tái phát/sốt.'
+      ]
+    },
+    rubric: {
+      q1: '<strong>1a (0,5đ):</strong> Cơ năng (đau thượng vị đột ngột 9/10 xuyên lưng, đỡ khi gập người, nôn 5 lần không đỡ đau); Thực thể (chướng nhẹ trên rốn, ấn đau + đề kháng nhẹ thượng vị, nhu động ruột giảm, không mất vùng đục trước gan); Sinh tồn (M 112, HA 102/68, NT 22, T 37,6 °C, niêm khô).<br><strong>1b (0,5đ):</strong> Hỏi 3 (tiền căn sỏi mật, thói quen rượu/thuốc/mỡ máu, lượng nước tiểu); Khám 2 (vàng da/củng mạc, dấu xuất huyết thành bụng Cullen/Grey-Turner & ran phổi).',
+      q2: '<strong>2a (1,0đ):</strong> 1. Thiếu dịch / cô đặc máu (M 112, HA 102/68, niêm khô); 2. Đau bụng cấp thượng vị nghi viêm tụy cấp; 3. Nguy cơ suy tạng sớm (hô hấp/thận).<br><strong>2b (1,0đ):</strong> Sơ bộ: Viêm tụy cấp do sỏi mật. Phân biệt 1: Thủng ổ loét dạ dày–tá tràng (đau đột ngột như dao đâm, bụng cứng như gỗ, mất vùng đục trước gan). Phân biệt 2: Nhồi máu cơ tim thành dưới / Tắc mạch mạc treo. Cơ chế: sỏi nhỏ túi mật (3–5 mm) di chuyển xuống kẹt bóng Vater gây trào ngược/tăng áp lực ống tụy, hoạt hóa men tụy tự tiêu.',
+      q3: '<strong>CLS (0,5đ):</strong> Lipase (ưu tiên hơn Amylase), CTM (Hct), Ure/Cre/ĐGĐ, Calci, Triglyceride, AST/ALT/Bilirubin, CRP, X-quang bụng đứng (loại trừ thủng), Siêu âm bụng (tìm sỏi). Lưu ý: không chỉ định CT cản quang quá sớm (<48–72h) trừ khi chưa rõ chẩn đoán, tránh làm nặng thiếu máu vi tuần hoàn tụy khi chưa bù đủ dịch.',
+      q4: '<strong>ISBAR (0,5đ):</strong> Đủ 5 bước, nhấn mạnh M 112 l/p và dấu mất nước, đề nghị truyền dịch nhanh Ringer Lactate, nhịn ăn tạm thời, xét nghiệm Lipase + loại trừ thủng tạng.',
+      q5: '<strong>5a (0,75đ):</strong> Lipase 890 U/L (>3× GHT) → chẩn đoán xác định viêm tụy cấp; ALT 210 + Bilirubin 38 + siêu âm sỏi nhỏ & OMC 7,5mm → nguyên nhân do sỏi mật; Hct 46% + Ure 8,2 → cô đặc máu cần bù dịch tích cực.<br><strong>5b (0,75đ):</strong> Viêm tụy cấp giờ thứ 9–10 do sỏi túi mật gây tắc nghẽn đoạn cuối OMC, kèm cô đặc máu / thiếu dịch.',
+      q6: '<strong>Atlanta 2012 &amp; BISAP (0,5đ):</strong> Đạt 3/3 tiêu chuẩn chẩn đoán (đau điển hình + Lipase >3× + siêu âm tụy phù nề). Phân độ Atlanta: theo dõi 48h để phân biệt Nhẹ (không suy tạng) vs Trung bình-nặng (tụ dịch quanh tụy / suy tạng <48h). BISAP: SIRS (+1: M 112, NT 22, BC 15,8); BUN <25 mg/dL, không rối loạn tri giác, tuổi ≤60, không tràn dịch màng phổi → 1 điểm (nguy cơ nặng thấp).',
+      q7: '<strong>SOAP (1,5đ):</strong> S: Đau giảm 2/10, ăn cháo dung nạp, trung tiện (+). O: Sinh hiệu bình thường, bụng mềm, vết mổ khô, Ure giảm 8,2→4,6, BC 9,2, Bilirubin 18. A/P: Viêm tụy cấp do sỏi + HP1 PTNS cắt túi mật ổn định — tiếp tục dinh dưỡng ít dầu mỡ, theo dõi đau lại/sốt/biến chứng tụ dịch (CRP ngày 2–3).'
+    }
+  },
+  {
+    id: 'c5',
+    code: 'ĐỀ 05 · ỐNG TIÊU HÓA',
+    group: 'ongtieuhoa',
+    difficulty: 'Cơ bản',
+    title: 'Thủng ổ loét dạ dày – tá tràng giờ thứ 6 (Viêm phúc mạc toàn thể)',
+    summary: 'Nam 45 tuổi, đau thượng vị đột ngột như dao đâm, bụng cứng như gỗ, mất vùng đục trước gan.',
+    q6Title: 'Phân loại và chẩn đoán hội chứng viêm phúc mạc thứ phát do thủng tạng rỗng',
+    partA: {
+      intro: 'Bệnh nhân nam, 45 tuổi, nhập cấp cứu lúc 14 giờ 00 vì đau bụng dữ dội đột ngột từ 08 giờ sáng nay.',
+      history: 'Lúc 08 giờ sáng, khi đang làm việc, bệnh nhân đột ngột đau dữ dội vùng thượng vị như dao đâm, mức 9/10, sau đó lan nhanh khắp ổ bụng, nằm bất động vì cử động hay ho làm đau tăng dữ dội. Buồn nôn nhưng không nôn nhiều. Bí trung tiện từ sáng.',
+      exam: 'Lúc 14 giờ 10: Tỉnh, vẻ mặt lo âu, nằm im tuyệt đối, thở nhanh nông. T° 38,0 °C, M 108 l/p, HA 108/70 mmHg, NT 24 l/p, SpO₂ 98%. Môi khô, lưỡi dơ. Bụng không tham gia nhịp thở, gồng cứng như gỗ khắp bụng, phản ứng dội (Blumberg) dương tính khắp ổ bụng, đau chói nhất vùng thượng vị – hố chậu phải. Gõ mất vùng đục trước gan; nghe bụng mất nhu động ruột.'
+    },
+    partB: {
+      extraExam: 'Hỏi thêm: Tiền căn đau thượng vị âm ỉ lúc đói nhiều năm, hay uống thuốc giảm đau NSAID vì đau khớp gối 2 tuần qua, hút thuốc lá 20 gói-năm. Không chấn thương bụng. Khám thêm: Các lỗ thoát vị bẹn – đùi không có khối phồng. Thăm trực tràng: túi cùng Douglas phồng, ấn đau chói.',
+      labs: [
+        { name: 'Bạch cầu / Neutrophil', val: '16,4 G/L / 88%', ref: '4,0–10,0 G/L', pos: 90, bandStart: 20, bandWidth: 40, abnormal: true },
+        { name: 'CRP', val: '82 mg/L', ref: '< 5 mg/L', pos: 88, bandStart: 0, bandWidth: 25, abnormal: true },
+        { name: 'Lipase máu', val: '40 U/L', ref: '< 60 U/L', pos: 45, bandStart: 0, bandWidth: 65, abnormal: false },
+        { name: 'Ure / Creatinine', val: '7,8 mmol/L / 104 µmol/L', ref: '2,5–7,5 / 62–106', pos: 78, bandStart: 20, bandWidth: 50, abnormal: true },
+        { name: 'Na⁺ / K⁺ / Đông máu', val: '136 / 3,5 mmol/L / INR 1,05', ref: 'Bình thường', pos: 50, bandStart: 25, bandWidth: 50, abnormal: false }
+      ],
+      imaging: 'X-quang ngực thẳng đứng / bụng đứng: Thấy liềm hơi rõ dưới cơ hoành hai bên (đặc biệt bên phải). Siêu âm bụng: Dịch tự do ổ bụng lượng vừa ở khoang Morison, rãnh đại tràng phải và túi cùng Douglas.',
+      postop: 'Ngày 1 sau phẫu thuật nội soi khâu lỗ thủng mặt trước hành tá tràng kèm đắp mạc nối lớn (Graham) và rửa ổ bụng, đặt 1 ống dẫn lưu dưới gan và 1 dẫn lưu Douglas. Sáng 07h00: Đau vết mổ 4/10, chưa trung tiện nhưng hết nôn, đang đặt sonde dạ dày ra 150 mL dịch xanh nhạt, nước tiểu qua sonde Foley 1.200 mL/24h vàng trong. T° 37,5 °C, M 86 l/p, HA 118/72 mmHg, NT 18 l/p, SpO₂ 99%. Bụng còn hơi chướng nhẹ, mềm hơn hôm qua, 4 lỗ trocar khô; dẫn lưu dưới gan ra 40 mL dịch hồng nhạt, Douglas ra 60 mL dịch hồng nhạt. BC sáng nay 11,6 G/L.'
+    },
+    hints: {
+      q1: [
+        'Nhóm các triệu chứng kinh điển của hội chứng viêm phúc mạc toàn thể (nhìn, sờ, gõ, nghe). Cần hỏi yếu tố nguy cơ NSAID và thăm trực tràng tìm dấu gì?',
+        'Cơ năng: đau thượng vị đột ngột như dao đâm lan khắp bụng, tăng khi ho/cử động, bí trung tiện. Thực thể: không thở bụng, co cứng như gỗ, Blumberg (+), mất vùng đục trước gan, mất nhu động ruột. Hỏi: tiền căn loét DD-TT, NSAID/steroid, hút thuốc. Khám: túi cùng Douglas & lỗ thoát vị.'
+      ],
+      q2: [
+        'Tại sao lúc 6 giờ bệnh nhân lại đau chói cả vùng hố chậu phải (dễ nhầm ruột thừa vỡ)?',
+        'Vấn đề 1: Hội chứng viêm phúc mạc toàn thể + Hội chứng thủng tạng rỗng (mất vùng đục trước gan). Phân biệt: Viêm tụy cấp (đau thượng vị dữ dội nhưng bụng mềm/ít co cứng, Lipase tăng); Viêm ruột thừa vỡ (đau hố chậu phải trước — cần biết dịch acid từ tá tràng chảy theo rãnh đại tràng phải xuống hố chậu phải gây giả dấu ruột thừa).'
+      ],
+      q3: [
+        'Thủ thuật nào TUYỆT ĐỐI CHỐNG CHỈ ĐỊNH khi nghi ngờ thủng ổ loét dạ dày–tá tràng?',
+        'X-quang ngực thẳng đứng (nhạy nhất tìm liềm hơi dưới hoành) hoặc bụng đứng; Siêu âm bụng; CTM, CRP, Lipase, chức năng thận/điện giải đồ, nhóm máu & đông máu tiền phẫu. CHỐNG CHỈ ĐỊNH: Nội soi thực quản – dạ dày – tá tràng (bơm hơi làm thủng rộng và xì dịch phân/acid vào ổ bụng).'
+      ],
+      q4: [
+        'Viêm phúc mạc toàn thể giờ thứ 6 là chỉ định mổ cấp cứu khẩn — nhấn mạnh trong ISBAR.',
+        'I: SV Y3 báo BN nam 45t. S: Đau đột ngột lan khắp bụng 6h, T 38 °C, M 108, NT 24. B: Bụng cứng như gỗ, mất vùng đục trước gan. A: Viêm phúc mạc toàn thể nghi thủng ổ loét DD-TT. R: Nhịn ăn, truyền dịch, đặt sonde dạ dày, kháng sinh TM tiền phẫu, chụp X-quang tìm liềm hơi và chuẩn bị mổ cấp cứu.'
+      ],
+      q5: [
+        'Xác nhận chẩn đoán bằng liềm hơi dưới hoành + loại trừ viêm tụy cấp bằng Lipase bình thường.',
+        'X-quang liềm hơi dưới hoành + siêu âm dịch tự do → xác định thủng tạng rỗng; Lipase 40 U/L → loại trừ viêm tụy cấp; BC 16,4 & CRP 82 → viêm phúc mạc thứ phát. Chẩn đoán: Viêm phúc mạc toàn thể giờ thứ 6 do thủng ổ loét dạ dày – tá tràng.'
+      ],
+      q6: [
+        'Phân loại viêm phúc mạc nguyên phát vs thứ phát; khu trú vs toàn thể; đánh giá mức độ nặng (chỉ số Boey/Mannheim).',
+        'Viêm phúc mạc thứ phát toàn thể (co cứng & phản ứng dội ≥ 2 vùng bụng, thủng đại thể tạng rỗng). Đánh giá yếu tố tiên lượng nặng: thời gian < 24h (tốt), huyết động ổn định (HA 108/70), không bệnh nội khoa nặng → tiên lượng phẫu thuật tốt nếu mổ kịp thời.'
+      ],
+      q7: [
+        'Hậu phẫu ngày 1 khâu lỗ thủng chưa trung tiện, còn sonde dạ dày và 2 ống dẫn lưu — theo dõi sát điều gì?',
+        'S: Đau 4/10, chưa trung tiện, hết nôn. O: M 86, HA 118/72, T 37,5 °C, sonde DD ra 150 mL xanh nhạt, nước tiểu 1,2 L; ODL dưới gan 40 mL hồng nhạt, Douglas 60 mL hồng nhạt; BC giảm 11,6. A/P: HP1 khâu lỗ thủng ổn định — duy trì nhịn ăn + nuôi ăn TM đến khi trung tiện, theo dõi rò tiêu hóa qua ODL (dịch đục/mật/thức ăn → báo ngay), sau xuất viện cần tiệt trừ H. pylori & ngưng NSAID.'
+      ]
+    },
+    rubric: {
+      q1: '<strong>1a (0,5đ):</strong> Cơ năng (đau thượng vị đột ngột như dao đâm 9/10 lan khắp bụng, tăng khi ho/cử động, bí trung tiện); Thực thể (nằm im, bụng không thở, cứng như gỗ, Blumberg + toàn bụng, mất vùng đục trước gan, mất nhu động ruột); Sinh tồn (T 38 °C, M 108, NT 24, HA 108/70, môi khô lưỡi dơ).<br><strong>1b (0,5đ):</strong> Hỏi 3 (tiền căn loét DD-TT, dùng NSAID/corticoid, hút thuốc/rượu); Khám 2 (thăm trực tràng tìm túi cùng Douglas căng đau; khám các lỗ thoát vị loại trừ thoát vị nghẹt).',
+      q2: '<strong>2a (1,0đ):</strong> 1. Hội chứng viêm phúc mạc toàn thể; 2. Hội chứng thủng tạng rỗng (mất vùng đục trước gan); 3. Hội chứng đáp ứng viêm toàn thân / mất nước nhẹ.<br><strong>2b (1,0đ):</strong> Sơ bộ: Viêm phúc mạc toàn thể do thủng ổ loét dạ dày–tá tràng giờ thứ 6. Phân biệt 1: Viêm tụy cấp (Lipase tăng, ít co cứng như gỗ). Phân biệt 2: Viêm ruột thừa vỡ gây VPM. Cơ chế: dịch vị thoát qua lỗ thủng theo rãnh đại tràng phải xuống HCP gây đau chói vùng dưới phải; hơi tự do tích tụ dưới vòm hoành phải làm mất vùng đục trước gan.',
+      q3: '<strong>CLS (0,5đ):</strong> X-quang ngực thẳng đứng / bụng đứng (tìm liềm hơi dưới hoành), Siêu âm bụng (tìm dịch ổ bụng), CTM, CRP, Lipase, Ure/Cre/ĐGĐ, Đông máu, Nhóm máu. CHỐNG CHỈ ĐỊNH: Nội soi tiêu hóa trên (gây bung lỗ thủng, tăng tràn khí/nhiễm khuẩn phúc mạc).',
+      q4: '<strong>ISBAR (0,5đ):</strong> Báo mổ cấp cứu khẩn, nêu đủ bụng cứng như gỗ, mất vùng đục trước gan, M 108, NT 24, đề nghị nhịn ăn, đặt sonde dạ dày giải áp, truyền dịch + kháng sinh TM và X-quang tìm liềm hơi.',
+      q5: '<strong>5a (0,75đ):</strong> X-quang liềm hơi dưới hoành + siêu âm dịch tự do → thủng tạng rỗng; BC 16,4 & CRP 82 → đáp ứng viêm phúc mạc nặng; Lipase 40 U/L → loại trừ viêm tụy cấp.<br><strong>5b (0,75đ):</strong> Viêm phúc mạc toàn thể thứ phát giờ thứ 6 do thủng ổ loét dạ dày – tá tràng.',
+      q6: '<strong>Phân loại VPM (0,5đ):</strong> Viêm phúc mạc thứ phát (do thủng tạng rỗng), thể toàn thể (dấu phúc mạc ≥ 2 vùng bụng và phản ứng dội lan tỏa). Chưa sốc nhiễm khuẩn, giờ thứ 6 (< 24h) → thuận lợi cho phẫu thuật nội soi khâu lỗ thủng.',
+      q7: '<strong>SOAP HP1 (1,5đ):</strong> S: Đau 4/10, chưa trung tiện, hết nôn. O: M 86, HA 118/72, T 37,5 °C, sonde DD 150 mL dịch xanh nhạt, nước tiểu 1,2 L, ODL dưới gan 40 mL & Douglas 60 mL dịch hồng nhạt, BC giảm 11,6. A/P: (1) HP1 khâu lỗ thủng tá tràng tiến triển thuận lợi — tiếp truyền dịch, kháng sinh TM, giữ sonde DD đến khi trung tiện/dịch ít; theo dõi xì dò miệng khâu qua ODL; (2) Kế hoạch lâu dài: ngưng NSAID, nội soi kiểm tra & tiệt trừ H. pylori sau hồi phục.'
+    }
+  },
+  {
+    id: 'c6',
+    code: 'ĐỀ 06 · THÀNH BỤNG',
+    group: 'thanhbung',
+    difficulty: 'Trung bình',
+    title: 'Thoát vị bẹn phải nghẹt giờ thứ 8 (Nghiệm pháp chẹn lỗ bẹn sâu & Nyhus)',
+    summary: 'Nam 62 tuổi, khối phồng bẹn phải sa xuống bìu không đẩy lên được 8 giờ, đau tăng, nôn dịch mật, da bìu ửng đỏ.',
+    q6Title: 'Phân loại thoát vị vùng bẹn đùi theo Nyhus (1991) & Tiêu chuẩn phân biệt Kẹt vs Nghẹt',
+    partA: {
+      intro: 'Bệnh nhân nam, 62 tuổi, nhập cấp cứu lúc 15 giờ 00 vì khối phồng vùng bẹn – bìu phải đau dữ dội không đẩy lên được.',
+      history: 'Bệnh nhân có khối phồng vùng bẹn phải xuất hiện khi làm việc nặng 3 năm nay, trước đây tự tụt vào khi nằm nghỉ. Lúc 07 giờ sáng nay, sau cơn ho mạnh, khối sa xuống tận bìu phải nhưng không tự lên và tự đẩy cũng không vào. Khối đau tăng dần mức 8/10, từ trưa bắt đầu nôn 3 lần ra thức ăn rồi dịch vàng, bí trung đại tiện.',
+      exam: 'Lúc 15 giờ 15: Tỉnh, nhăn mặt vì đau. T° 38,0 °C, M 104 l/p, HA 124/76 mmHg, NT 20 l/p, SpO₂ 98%. Bụng hơi chướng vùng quanh rốn, ấn tức nhẹ hạ vị, chưa có đề kháng thành bụng. Vùng bẹn – bìu phải (nằm TRÊN nếp bẹn/dây chằng bẹn) có khối phồng lớn 7 × 5 cm đi xuống đáy bìu phải, mật độ căng cứng, ấn đau chói, da vùng bẹn bìu bắt đầu ửng đỏ nhẹ và ấm, không đẩy lên được.'
+    },
+    partB: {
+      extraExam: 'Hỏi thêm: Tiền căn hút thuốc lá 30 gói-năm, ho khạc đàm mạn tính buổi sáng và tiểu khó nhẹ (tia yếu). Không tiền căn mổ bụng cũ. Khám thêm: Hai tinh hoàn sờ thấy riêng biệt bên dưới khối; khối nằm trên dây chằng bẹn; không thử nghiệm pháp ho mạnh/chẹn lỗ bẹn sâu vì đang đau nghẹt cấp. Khám bẹn trái bình thường.',
+      labs: [
+        { name: 'Bạch cầu / Neutrophil', val: '14,8 G/L / 85%', ref: '4,0–10,0 G/L', pos: 88, bandStart: 20, bandWidth: 40, abnormal: true },
+        { name: 'CRP / Lactate máu', val: '48 mg/L / 2,9 mmol/L', ref: '< 5 / < 2,0', pos: 84, bandStart: 0, bandWidth: 30, abnormal: true },
+        { name: 'Ure / Creatinine / K⁺', val: '7,2 mmol/L / 96 / 3,4 mmol/L', ref: '2,5–7,5 / 62–106 / 3,5–5,0', pos: 72, bandStart: 25, bandWidth: 50, abnormal: true },
+        { name: 'Hemoglobin / Tiểu cầu', val: '14,2 g/dL / 260 G/L', ref: '13–17 / 150–450', pos: 55, bandStart: 25, bandWidth: 50, abnormal: false }
+      ],
+      imaging: 'Siêu âm vùng bẹn – bìu phải: Túi thoát vị cổ rộng 2,2 cm qua lỗ bẹn sâu đi dọc ống bẹn xuống bìu, bên trong chứa quai ruột non dãn 34 mm, thành dày 4,5 mm, mất nhu động, tín hiệu Doppler thành ruột giảm rõ, có ít dịch đục trong túi thoát vị. X-quang bụng đứng: Vài mức hơi-nước ruột non vùng giữa bụng.',
+      postop: 'Ngày 1 sau phẫu thuật cấp cứu mổ mở giải phóng nghẹt, ruột non tím nhẹ nhưng hồng ấm lại sau đắp gạc ấm → bảo tồn được ruột, khâu cột túi thoát vị và phục hồi thành bẹn bằng mô tự thân (Bassini — không đặt mảnh ghép nhân tạo vì túi thoát vị có dịch đục nguy cơ nhiễm khuẩn). Sáng 07h00: Đau vết mổ bẹn phải 4/10, hết nôn, đã trung tiện nhẹ, uống nước lọc được, tiểu khá 1.100 mL. T° 37,3 °C, M 82 l/p, HA 126/78 mmHg, NT 18 l/p. Bụng mềm không chướng; vết mổ bẹn phải khô, bìu phải nề nhẹ không tụ máu. BC 10,4 G/L.'
+    },
+    hints: {
+      q1: [
+        'Chú ý mốc giải phẫu phân biệt thoát vị bẹn vs đùi và gián tiếp vs trực tiếp. Hỏi yếu tố nguy cơ tăng áp lực ổ bụng mạn tính.',
+        'Cơ năng: khối phồng bẹn-bìu 3 năm, nay không đẩy lên 8h, đau 8/10, nôn dịch vàng, bí trung tiện. Thực thể: khối trên nếp bẹn xuống đáy bìu, căng cứng, đau chói, da ửng đỏ. Hỏi: ho mạn, táo bón, tiểu khó (BPH). Khám: đối chiếu nếp bẹn (Malgaigne), tinh hoàn, bẹn đối bên.'
+      ],
+      q2: [
+        'Tại sao khối xuống tận đáy bìu lại giúp định hướng thoát vị bẹn gián tiếp? Biến chứng nào đã xảy ra sau 8 giờ?',
+        'Vấn đề 1: Thoát vị bẹn phải nghẹt giờ thứ 8 nghi thiếu máu/hoại tử ruột (sốt 38 °C, da ửng đỏ, >6h); 2: Hội chứng tắc ruột cơ học (nôn, bí trung tiện, chướng bụng). Phân biệt: Thoát vị đùi nghẹt (khối dưới nếp bẹn); Xoắn tinh hoàn / Tràn dịch tinh mạc cấp.'
+      ],
+      q3: [
+        'Thủ thuật lâm sàng nào CHỐNG CHỈ ĐỊNH TUYỆT ĐỐI ở bệnh nhân thoát vị nghẹt giờ thứ 8 đã có sốt và da bìu ửng đỏ?',
+        'CTM, CRP, Lactate (gợi ý thiếu máu ruột), Ure/Cre/ĐGĐ, Đông máu. Siêu âm bẹn bìu Doppler đánh giá tưới máu quai ruột, X-quang bụng đứng (tìm mức hơi-nước). CHỐNG CHỈ ĐỊNH: Tuyệt đối KHÔNG cố gắng nắn đẩy khối thoát vị vào ổ bụng (nguy cơ đẩy quai ruột hoại tử vào trong gây viêm phúc mạc hoặc vỡ ruột).'
+      ],
+      q4: [
+        'Thoát vị nghẹt là cấp cứu ngoại khoa tối khẩn cần mổ sớm để cứu đoạn ruột khỏi hoại tử.',
+        'I: SV Y3 báo BN nam 62t. S: Đau khối thoát vị bẹn phải 8/10 không đẩy lên được 8h, sốt 38 °C, da ửng đỏ, nôn. B: Tiền căn thoát vị 3 năm. A: Thoát vị bẹn phải nghẹt biến chứng tắc ruột, nguy cơ thiếu máu ruột. R: Tuyệt đối không nắn đẩy, nhịn ăn, bù dịch-điện giải, kháng sinh và chuyển mổ cấp cứu.'
+      ],
+      q5: [
+        'Giải thích ý nghĩa của Lactate tăng 2,9 mmol/L và Doppler thành ruột giảm trên siêu âm.',
+        'BC 14,8 G/L, CRP 48, Lactate 2,9 mmol/L + Siêu âm thành ruột dày 4,5mm, mất nhu động, giảm Doppler → thiếu máu nuôi quai ruột nghẹt; K+ 3,4 + X-quang mức hơi-nước → tắc ruột non kèm hạ kali nhẹ. Chẩn đoán: Thoát vị bẹn phải gián tiếp nghẹt giờ thứ 8 biến chứng tắc ruột non cơ học, thiếu máu ruột.'
+      ],
+      q6: [
+        'Nhớ lại phân độ Nyhus (Type 1, 2, 3a, 3b, 3c, 4) và bảng phân biệt Kẹt vs Nghẹt.',
+        'Phân độ Nyhus: Type 2 (thoát vị bẹn gián tiếp kích thước vừa 1,5–3 cm — cổ túi 2,2 cm, sàn bẹn chưa hư hại rộng). Phân biệt: Nghẹt có rối loạn tưới máu tạng (đau tăng liên tục, sốt, da đỏ, Lactate tăng, tắc ruột), nguy hiểm hơn Kẹt (chỉ không đẩy lên được nhưng mạch nuôi còn bình thường).'
+      ],
+      q7: [
+        'Lưu ý giải thích cho bệnh nhân về lý do mổ không đặt lưới nhân tạo (nguy cơ nhiễm trùng) và cần kiểm soát yếu tố gây tái phát (ho, tiểu khó).',
+        'S: Đau 4/10, hết nôn, đã trung tiện nhẹ. O: M 82, T 37,3 °C, bụng mềm, vết mổ bẹn khô, bìu nề nhẹ, BC giảm 10,4. A/P: (1) HP1 giải phóng thoát vị nghẹt bảo tồn ruột ổn định — theo dõi đau bụng/sốt (hoại tử ruột muộn) và tụ máu bìu; (2) Sau ổn định điều trị ho mạn & tầm soát BPH để tránh tái phát.'
+      ]
+    },
+    rubric: {
+      q1: '<strong>1a (0,5đ):</strong> Cơ năng (khối phồng bẹn–bìu 3 năm, nay sa không lên 8h, đau 8/10, nôn 3 lần dịch vàng, bí trung đại tiện); Thực thể (bụng chướng quanh rốn, khối trên nếp bẹn 7×5 cm xuống đáy bìu căng cứng đau chói, da bìu ửng đỏ); Sinh tồn (T 38 °C, M 104, HA 124/76).<br><strong>1b (0,5đ):</strong> Hỏi 3 (ho mạn/táo bón/tiểu khó, tiền căn mổ, thời điểm xuất hiện); Khám 2 (sờ tinh hoàn & nếp bẹn phân biệt thoát vị đùi/xoắn tinh hoàn; khám bẹn đối bên).',
+      q2: '<strong>2a (1,0đ):</strong> 1. Thoát vị bẹn phải nghẹt nguy cơ thiếu máu ruột; 2. Hội chứng tắc ruột cơ học (nôn, bí, chướng); 3. Rối loạn nước điện giải nhẹ.<br><strong>2b (1,0đ):</strong> Sơ bộ: Thoát vị bẹn phải gián tiếp nghẹt biến chứng tắc ruột. Phân biệt 1: Thoát vị đùi nghẹt (nằm dưới dây chằng bẹn/nếp bẹn). Phân biệt 2: Xoắn tinh hoàn / Tràn dịch tinh mạc cấp. Cơ chế: tạng chui qua lỗ bẹn sâu theo ống phúc tinh mạc xuống bìu bị vòng cổ túi thắt nghẹt mạch máu mạc treo.',
+      q3: '<strong>CLS (0,5đ):</strong> CTM, CRP, Lactate, Ure/Cre/ĐGĐ, Đông máu; Siêu âm bẹn bìu Doppler đánh giá tưới máu; X-quang bụng đứng (mức hơi-nước). CHỐNG CHỈ ĐỊNH: Tuyệt đối không nắn đẩy khối thoát vị (vì >6h, sốt, da đỏ → nguy cơ đẩy ruột hoại tử vào ổ bụng).',
+      q4: '<strong>ISBAR (0,5đ):</strong> Nhấn mạnh thoát vị nghẹt giờ thứ 8 đã có sốt và ửng đỏ da, đề nghị không nắn đẩy, hồi sức dịch-điện giải và mổ cấp cứu khẩn.',
+      q5: '<strong>5a (0,75đ):</strong> BC 14,8, CRP 48, Lactate 2,9 → thiếu máu tạng nghẹt; K+ 3,4 & X-quang mức hơi-nước → tắc ruột non; Siêu âm mất nhu động, giảm Doppler → xác định nghẹt có thiếu máu ruột.<br><strong>5b (0,75đ):</strong> Thoát vị bẹn phải gián tiếp nghẹt giờ thứ 8 biến chứng tắc ruột cơ học và thiếu máu quai ruột non.',
+      q6: '<strong>Nyhus &amp; Nghẹt (0,5đ):</strong> Nyhus Type 2 (thoát vị bẹn gián tiếp vừa 1,5–3 cm, cổ túi 2,2 cm). Phân biệt: Nghẹt khác Kẹt ở điểm có tắc nghẽn mạch máu nuôi tạng (đau dữ dội, sốt, da đỏ, Lactate tăng, giảm Doppler).',
+      q7: '<strong>SOAP HP1 (1,5đ):</strong> S: Đau 4/10, hết nôn, đã trung tiện nhẹ, tiểu tốt. O: M 82, HA 126/78, T 37,3 °C, bụng mềm, vết mổ khô, bìu nề nhẹ, BC 10,4. A/P: (1) HP1 mổ thoát vị bẹn nghẹt bảo tồn ruột (Bassini) ổn định — theo dõi thiếu máu ruột muộn/nhiễm trùng vết mổ/tụ dịch bìu, nâng đỡ bìu; (2) Giải thích tránh rặn nặng và điều trị ho mạn/tiểu khó dự phòng tái phát.'
+    }
+  },
+  {
+    id: 'c7',
+    code: 'ĐỀ 07 · ỐNG TIÊU HÓA',
+    group: 'ongtieuhoa',
+    difficulty: 'Nâng cao',
+    title: 'Xoắn đại tràng chậu hông (Sigma) / Tắc ruột cơ học',
+    summary: 'Nam 72 tuổi, bí trung đại tiện hoàn toàn 2 ngày, bụng chướng lệch to mất cân đối, gõ vang như trống, dấu hiệu hạt cà phê.',
+    q6Title: 'Phân biệt Tắc ruột cơ học cao – thấp, Đơn thuần – Thắt nghẹt & Dấu hiệu xoắn đại tràng Sigma',
+    partA: {
+      intro: 'Bệnh nhân nam, 72 tuổi, nhập cấp cứu lúc 10 giờ 00 vì đau bụng và bụng chướng to tăng dần 2 ngày nay.',
+      history: 'Cách nhập viện 2 ngày, bệnh nhân đau bụng từng cơn vùng dưới rốn và hố chậu trái mức 6/10, sau đó đau âm ỉ liên tục. Bí trung tiện và đại tiện hoàn toàn từ 48 giờ qua. Mới bắt đầu buồn nôn và nôn 1 lần ra dịch xanh sáng nay. Tiền căn táo bón kinh niên nhiều năm.',
+      exam: 'Lúc 10 giờ 15: Tỉnh, hơi thở hôi, môi khô. T° 37,7 °C, M 102 l/p, HA 110/70 mmHg, NT 22 l/p, SpO₂ 97%. Bụng chướng to rất rõ và mất cân đối (lệch nhiều từ hố chậu trái lên hạ sườn phải), nhìn thấy quai ruột nổi to im lìm. Gõ vang trống vùng chướng, ấn đau tức khắp bụng nhưng đau chói nhất vùng hố chậu trái, chưa có co cứng như gỗ.'
+    },
+    partB: {
+      extraExam: 'Hỏi thêm: Không sụt cân, không tiêu phân nhầy máu trước đó, không mổ bụng cũ. Thăm trực tràng: bóng trực tràng rỗng hoàn toàn, không sờ thấy u, không máu theo găng. Không thoát vị bẹn đùi.',
+      labs: [
+        { name: 'Bạch cầu / Neutrophil', val: '13,9 G/L / 82%', ref: '4,0–10,0 G/L', pos: 84, bandStart: 20, bandWidth: 40, abnormal: true },
+        { name: 'CRP / Lactate', val: '45 mg/L / 2,4 mmol/L', ref: '< 5 / < 2,0', pos: 80, bandStart: 0, bandWidth: 30, abnormal: true },
+        { name: 'Na⁺ / K⁺ / Cl⁻', val: '132 / 3,2 / 96 mmol/L', ref: '135–145 / 3,5–5,0', pos: 20, bandStart: 35, bandWidth: 45, abnormal: true },
+        { name: 'Ure / Creatinine', val: '9,4 mmol/L / 118 µmol/L', ref: '2,5–7,5 / 62–106', pos: 84, bandStart: 20, bandWidth: 45, abnormal: true }
+      ],
+      imaging: 'X-quang bụng đứng không sửa soạn: Quai đại tràng dãn rất lớn hình chữ U ngược / hạt cà phê khổng lồ xuất phát từ hố chậu trái hướng lên hạ sườn phải (mất nếp niêm mạc), không có liềm hơi dưới hoành. CT bụng cản quang: Dấu xoáy nước (whirlpool sign) ở mạc treo đại tràng sigma, quai sigma dãn 9 cm, thành còn bắt thuốc đều, chưa thấy khí trong thành ruột.',
+      postop: 'Sau nội soi đại tràng sigma giải áp thành công đặt ống thông trực tràng xả hơi (niêm mạc còn hồng chưa hoại tử), bệnh nhân được lên lịch phẫu thuật nội soi cắt đoạn đại tràng sigma dự phòng tái xoắn vào ngày hôm sau. Sáng hậu phẫu ngày 1: Đau vết mổ 3/10, bụng xẹp hẳn, đã trung tiện tự nhiên, uống nước đường và súp tốt, tự tiểu 1.300 mL. T° 37,1 °C, M 78 l/p, HA 124/74 mmHg, NT 18 l/p. Bụng mềm, 4 lỗ trocar khô. K⁺ 3,8 mmol/L, Creatinine 88 µmol/L.'
+    },
+    hints: {
+      q1: [
+        'Bí trung đại tiện sớm + nôn muộn + bụng chướng lệch không đều là tam chứng gợi ý tắc ở đoạn nào của ống tiêu hóa?',
+        'Cơ năng: đau cơn dưới rốn-HCT, bí trung đại tiện sớm 48h, nôn muộn. Thực thể: bụng chướng lệch to HCP-HCT, quai ruột nổi im lìm, gõ vang. Hỏi: tiền căn táo bón, sụt cân/tiêu máu, mổ cũ. Khám: thăm trực tràng (bóng trực tràng rỗng), các lỗ thoát vị.'
+      ],
+      q2: [
+        'Giải thích cơ chế tại sao trong xoắn đại tràng sigma nôn xuất hiện rất muộn nhưng bụng lại chướng lệch cực kỳ nhanh và to.',
+        'Vấn đề 1: Hội chứng tắc ruột thấp thể thắt nghẹt (xoắn sigma); 2: Mất nước & rối loạn điện giải. Phân biệt: Tắc đại tràng do u (diễn tiến bán cấp, có hội chứng bán tắc/phân nhầy máu, chướng đều); Giả tắc đại tràng cấp (hội chứng Ogilvie). Cơ chế: quai sigma dài dư thừa xoắn quanh trục mạc treo tạo quai kín (van hồi manh tràng đóng kín) gây ứ hơi nhanh và nguy cơ vỡ manh tràng/hoại tử.'
+      ],
+      q3: [
+        'Cận lâm sàng nào thấy hình ảnh "hạt cà phê" hoặc "dấu xoáy nước"? Thụt tháo áp lực cao hoặc thuốc xổ có dùng được không?',
+        'CTM, CRP, Lactate, ĐGĐ, Ure/Cre. X-quang bụng đứng (hình hạt cà phê/chữ U ngược, loại trừ thủng), CT bụng cản quang (dấu xoáy nước, đánh giá tưới máu thành ruột). CHỐNG CHỈ ĐỊNH: Không dùng thuốc nhuận tràng/xổ kích thích nhu động hay thụt tháo mù áp lực cao vì nguy cơ vỡ đoạn ruột thiếu máu.'
+      ],
+      q4: [
+        'Báo cáo ISBAR nêu rõ dấu hiệu tắc ruột quai kín có nguy cơ hoại tử/vỡ ruột nếu chậm giải áp.',
+        'I: SV Y3 báo BN nam 72t. S: Bụng chướng lệch to 48h, bí trung đại tiện, đau tăng, M 102, HA 110/70. B: Tiền căn táo bón, nôn muộn. A: TD Xoắn đại tràng sigma (phân biệt u đại tràng). R: Nhịn ăn, truyền dịch bù Na/K, đặt sonde dạ dày, chụp X-quang bụng đứng & CT bụng để giải áp khẩn.'
+      ],
+      q5: [
+        'Chứng minh tình trạng mất nước điện giải (K+, Na+, Ure/Cre) và dấu hiệu hình ảnh học đặc hiệu giúp phân biệt còn bảo tồn được hay đã hoại tử.',
+        'Na 132, K 3,2, Ure 9,4, Cre 118 → mất nước điện giải & suy thận trước thận; Lactate 2,4 → tăng nhẹ cảnh báo nguy cơ thiếu máu ruột; X-quang hạt cà phê + CT dấu xoáy nước, thành còn bắt thuốc → xoắn sigma chưa hoại tử thủng. Chẩn đoán: Xoắn đại tràng chậu hông (sigma) gây tắc ruột cơ học quai kín, biến chứng rối loạn nước điện giải.'
+      ],
+      q6: [
+        'So sánh đầy đủ 3 cặp: Tắc ruột cao vs Thấp; Đơn thuần vs Thắt nghẹt; và các tiêu chuẩn xoắn đại tràng sigma.',
+        'Tắc thấp (bí sớm, nôn muộn, chướng to); Thể thắt nghẹt/quai kín (đau liên tục, bụng chướng lệch không đều, quai ruột nổi im lìm, dấu xoáy nước mạc treo). Chưa viêm phúc mạc thủng nên ưu tiên nội soi đại tràng mềm tháo xoắn trước khi phẫu thuật triệt để.'
+      ],
+      q7: [
+        'Đánh giá hậu phẫu ngày 1 cắt đoạn sigma dự phòng: kiểm tra điện giải đã hồi phục, bụng xẹp, trung tiện và theo dõi miệng nối.',
+        'S: Đau 3/10, đã trung tiện, ăn súp, tiểu tốt. O: Sinh hiệu ổn, bụng mềm xẹp, vết mổ khô, K+ 3,8, Cre 88 về bình thường. A/P: HP1 PTNS cắt đại tràng sigma ổn định — theo dõi dấu xì dò miệng nối (sốt, đau bụng tăng, phản ứng phúc mạc), vận động sớm, ăn tăng chất xơ khi hồi phục.'
+      ]
+    },
+    rubric: {
+      q1: '<strong>1a (0,5đ):</strong> Cơ năng (đau bụng dưới rốn–HCT 6/10, bí trung đại tiện 48h, nôn muộn 1 lần); Thực thể (bụng chướng to mất cân đối lệch HCT–HSP, quai ruột nổi im lìm, gõ vang trống, ấn đau tức khắp bụng nhiều ở HCT); Sinh tồn (M 102, NT 22, T 37,7 °C, môi khô).<br><strong>1b (0,5đ):</strong> Hỏi 3 (táo bón mạn, sụt cân/tiêu phân máu, tiền căn mổ bụng); Khám 2 (thăm trực tràng tìm u/máu/bóng trực tràng rỗng; khám lỗ thoát vị bẹn đùi).',
+      q2: '<strong>2a (1,0đ):</strong> 1. Hội chứng tắc ruột thấp nghi quai kín/xoắn; 2. Mất nước & rối loạn điện giải; 3. Nguy cơ thiếu máu hoại tử đại tràng.<br><strong>2b (1,0đ):</strong> Sơ bộ: Xoắn đại tràng sigma gây tắc ruột cơ học. Phân biệt 1: Tắc đại tràng do ung thư. Phân biệt 2: Giả tắc đại tràng cấp (hội chứng Ogilvie). Cơ chế: quai sigma dài xoay quanh trục mạc treo hẹp tạo tắc quai kín làm hơi vi khuẩn tích tụ cực nhanh, đe dọa thiếu máu thành ruột.',
+      q3: '<strong>CLS (0,5đ):</strong> CTM, CRP, Lactate, ĐGĐ, Ure/Cre. Hình ảnh: X-quang bụng đứng (dấu hạt cà phê/chữ U ngược, loại trừ liềm hơi) và CT bụng cản quang (dấu xoáy nước, đánh giá bắt thuốc thành ruột). CHỐNG CHỈ ĐỊNH: Thuốc xổ, thụt tháo áp lực cao mù (gây vỡ đại tràng).',
+      q4: '<strong>ISBAR (0,5đ):</strong> Nêu rõ bí trung đại tiện 48h, chướng lệch mất cân đối, M 102, định hướng xoắn đại tràng sigma cần hồi sức dịch-điện giải và chẩn đoán hình ảnh khẩn để nội soi tháo xoắn hoặc mổ.',
+      q5: '<strong>5a (0,75đ):</strong> Hạ Na/K, tăng Ure/Cre → mất nước điện giải; Lactate 2,4 → cảnh báo thiếu máu ruột; X-quang hạt cà phê + CT dấu xoáy nước thành bắt thuốc → xoắn sigma chưa hoại tử.<br><strong>5b (0,75đ):</strong> Tắc ruột cơ học thấp dạng quai kín do xoắn đại tràng sigma chưa hoại tử, biến chứng rối loạn nước điện giải và tổn thương thận trước thận.',
+      q6: '<strong>Phân loại tắc ruột (0,5đ):</strong> Tắc thấp (nôn muộn, bí sớm, chướng to) + Thể thắt nghẹt/quai kín (chướng lệch không đều, quai nổi im lìm, dấu xoáy nước). Khác tắc đơn thuần ở nguy cơ hoại tử/vỡ nhanh → xử trí khẩn cấp.',
+      q7: '<strong>SOAP HP1 (1,5đ):</strong> S: Đau 3/10, đã trung tiện, ăn súp, tiểu tốt. O: Sinh hiệu ổn, bụng mềm xẹp, vết mổ khô, K+ 3,8, Cre 88. A/P: HP1 PTNS cắt đoạn sigma ổn định — theo dõi sát biến chứng xì rò miệng nối (sốt, đau bụng, bụng chướng lại), vận động sớm, duy trì chế độ ăn giàu xơ và uống đủ nước về sau.'
+    }
+  },
+  {
+    id: 'c8',
+    code: 'ĐỀ 08 · HẬU MÔN TRỰC TRÀNG',
+    group: 'thanhbung',
+    difficulty: 'Trung bình',
+    title: 'Rò hậu môn (Quy tắc Goodsall & Phân loại Parks)',
+    summary: 'Nam 36 tuổi, chảy dịch mủ tái đi tái lại qua lỗ nhỏ cạnh hậu môn vị trí 5 giờ cách rìa hậu môn 2 cm, tiền căn rạch áp xe 6 tháng trước.',
+    q6Title: 'Phân loại đường rò hậu môn theo Parks & Ứng dụng Quy tắc Goodsall xác định lỗ trong',
+    partA: {
+      intro: 'Bệnh nhân nam, 36 tuổi, đến khám ngoại khoa lúc 09 giờ 00 vì chảy dịch vàng đục cạnh hậu môn kéo dài 4 tháng.',
+      history: 'Cách 6 tháng, bệnh nhân bị sưng đau nhiều cạnh hậu môn bên phải, đã được rạch thoát mủ tại phòng khám. Sau khi lành tạm thời khoảng 1 tháng, tại sẹo rạch cũ nổi lại nốt nhỏ thỉnh thoảng sưng đau nhẹ rồi tự vỡ chảy ít dịch vàng đục hoặc mủ, dính quần lót, bớt đau sau khi thoát dịch. Không sụt cân, không tiêu chảy kéo dài.',
+      exam: 'Lúc 09 giờ 15: Toàn thân tỉnh táo, không sốt. T° 36,9 °C, M 78 l/p, HA 120/76 mmHg, NT 16 l/p. Bụng mềm, không đau. Khám hậu môn tư thế sản khoa: vùng rìa hậu môn bên phải ở vị trí 5 giờ (nửa sau của đường thẳng ngang qua lỗ hậu môn), cách rìa hậu môn 2 cm có 1 lỗ nhỏ kích thước 3 mm, bờ gồ nhẹ mô hạt, ấn nhẹ cạnh lỗ thấy rỉ ít dịch đục. Sờ dọc từ lỗ ngoài hướng về ống hậu môn thấy một dây xơ cứng dưới da.'
+    },
+    partB: {
+      extraExam: 'Hỏi thêm: Không tiền căn lao phổi, không đau bụng mạn hay tiêu máu nhầy (loại trừ gợi ý bệnh Crohn). Đã từng mổ vùng hậu môn 1 lần (rạch áp xe). Khám thêm: Thăm trực tràng (bệnh nhân đồng ý, có người chứng kiến): trương lực cơ thắt bình thường, sờ ở thành sau ống hậu môn vị trí 6 giờ (đường giữa sau, ngang đường lược) có một hốc lõm cứng đau nhẹ nghi lỗ trong.',
+      labs: [
+        { name: 'Bạch cầu / CRP', val: '7,8 G/L / 3,2 mg/L', ref: '4–10 / < 5', pos: 45, bandStart: 20, bandWidth: 50, abnormal: false },
+        { name: 'Đường huyết đói / HbA1c', val: '5,1 mmol/L / 5,3%', ref: '< 5,6 / < 5,7%', pos: 48, bandStart: 15, bandWidth: 55, abnormal: false },
+        { name: 'X-quang phổi thẳng', val: 'Không tổn thương phổi hoạt động', ref: 'Bình thường', pos: 40, bandStart: 15, bandWidth: 60, abnormal: false }
+      ],
+      imaging: 'Siêu âm qua lòng hậu môn / MRI vùng chậu – hậu môn: Ghi nhận 1 đường rò từ lỗ ngoài vị trí 5 giờ cách rìa 2 cm, đi cong về đường giữa sau, xuyên qua cơ thắt ngoài thấp ở 1/3 dưới và đổ vào lỗ trong tại vị trí 6 giờ ngay đường lược. Không ổ áp xe tồn lưu hay nhánh phụ hình móng ngựa.',
+      postop: 'Ngày 1 sau phẫu thuật cắt mở đường rò hậu môn (fistulotomy) kèm kiểm soát cơ thắt bảo tồn. Sáng 07h00: Đau rát nhẹ vùng hậu môn 3/10 (tăng nhẹ khi vận động), chưa đi tiêu, tự tiểu tốt, ăn uống bình thường. Bệnh nhân lo lắng không biết đi tiêu có bị rách vết mổ hay nhiễm trùng từ phân không. T° 37,0 °C, M 76 l/p, HA 118/74 mmHg, NT 16 l/p. Bụng mềm; băng gạc vùng hậu môn thấm ít dịch hồng nhạt, không chảy máu đỏ tươi, vết mổ mở hở sạch, không sưng nề.'
+    },
+    hints: {
+      q1: [
+        'Mô tả đúng giải phẫu lỗ rò ngoài theo mặt đồng hồ (tư thế sản khoa) và khoảng cách so với rìa hậu môn.',
+        'Cơ năng: rỉ dịch đục tái diễn tại vết rạch áp xe cũ, đau khi bít tắc. Thực thể: lỗ ngoài 5h cách rìa 2cm, sờ thấy dây xơ. Hỏi: bệnh nền (ĐTĐ, lao, Crohn), kiểm soát cơ thắt (xì hơi/són phân). Khám: thăm trực tràng tìm lỗ trong & đánh giá cơ thắt (cần đồng ý + người chứng kiến).'
+      ],
+      q2: [
+        'Liên hệ mối quan hệ giữa áp xe cạnh hậu môn và rò hậu môn (cùng một quá trình bệnh lý: giai đoạn cấp vs mạn tính).',
+        'Vấn đề 1: Rò hậu môn mạn tính tái phát sau rạch áp xe; 2: Nguy cơ tổn thương cơ thắt khi phẫu thuật. Phân biệt: Áp xe cạnh hậu môn tái phát (sưng nóng đỏ đau cấp, sốt); Viêm nang lông/nang xoang lông (pilonidal sinus) hoặc Rò do lao/Crohn (nhiều lỗ, phức tạp).'
+      ],
+      q3: [
+        'Cận lâm sàng nào giúp vẽ "bản đồ" đường rò so với cơ thắt trước mổ? Xét nghiệm tầm soát nguyên nhân nền nào cần làm?',
+        'CTM, đường huyết/HbA1c (tầm soát ĐTĐ), X-quang phổi (tầm soát lao nếu nghi). Hình ảnh: Siêu âm qua lòng hậu môn (endoanal ultrasound) hoặc MRI vùng chậu – hậu môn (tiêu chuẩn vàng cho rò phức tạp/tái phát). Lưu ý: Không dùng que thăm dò kim loại chọc mạnh mù khi khám ngoài phòng khám vì gây đau và tạo đường rò giả.'
+      ],
+      q4: [
+        'Trình bày ISBAR cho ca bệnh mổ chương trình: nêu vị trí lỗ ngoài, kết quả thăm trực tràng và đề nghị khảo sát đường rò.',
+        'I: SV Y3 báo BN nam 36t. S: Rỉ dịch cạnh hậu môn 4 tháng sau rạch áp xe. B: Lỗ ngoài 5h cách rìa 2cm, sờ lỗ trong 6h đường lược. A: Rò hậu môn đơn giản/xuyên cơ thắt thấp. R: Đề nghị làm XN tiền phẫu, đường huyết và siêu âm nội hậu môn/MRI trước mổ mở đường rò.'
+      ],
+      q5: [
+        'Tổng hợp dữ kiện MRI/Siêu âm (vị trí đường rò, có nhánh phụ hay không) và xét nghiệm loại trừ ĐTĐ/lao.',
+        'BC & CRP bình thường (không đợt viêm cấp/áp xe); HbA1c 5,3% (loại trừ ĐTĐ); Siêu âm/MRI xác định 1 đường rò duy nhất đi cong về 6h xuyên cơ thắt thấp. Chẩn đoán: Rò hậu môn xuyên cơ thắt thấp đơn giản, lỗ ngoài 5 giờ – lỗ trong 6 giờ, chưa biến chứng áp xe tái phát.'
+      ],
+      q6: [
+        'Áp dụng chính xác Quy tắc Goodsall cho lỗ ngoài ở vị trí 5 giờ và phân loại 4 nhóm của Parks.',
+        'Quy tắc Goodsall: Đường thẳng ngang qua lỗ hậu môn chia 2 nửa trước-sau. Lỗ ngoài 5h nằm ở NỬA SAU → đường rò đi CONG về đường giữa sau (lỗ trong 6h) — hoàn toàn khớp MRI. Phân loại Parks: có 4 loại (A. Gian cơ thắt, B. Xuyên cơ thắt, C. Trên cơ thắt, D. Ngoài cơ thắt) → ca này thuộc loại B (Xuyên cơ thắt thấp).'
+      ],
+      q7: [
+        'Giải đáp trực tiếp nỗi lo của bệnh nhân về việc đi tiêu sau mổ mở đường rò và hướng dẫn vệ sinh/ngâm hậu môn.',
+        'S: Đau rát nhẹ 3/10, chưa đi tiêu, lo lắng nhiễm trùng khi đi tiêu. O: Sinh hiệu ổn, vết mổ mở hở sạch thấm ít dịch hồng, không chảy máu tươi. A/P: HP1 cắt mở đường rò ổn định — giữ thuốc làm mềm phân, ăn nhiều chất xơ + uống đủ nước tránh rặn; giải thích vết mổ cố ý để hở cho lành từ đáy, ngâm nước ấm vệ sinh sạch sau mỗi lần đi tiêu.'
+      ]
+    },
+    rubric: {
+      q1: '<strong>1a (0,5đ):</strong> Cơ năng (tiền căn rạch áp xe 6 tháng trước, chảy dịch đục tái diễn 4 tháng, bớt đau sau vỡ); Thực thể (lỗ ngoài vị trí 5h cách rìa 2cm, bờ mô hạt, rỉ dịch đục, sờ thấy dây xơ); Sinh tồn (ổn định, không sốt).<br><strong>1b (0,5đ):</strong> Hỏi 3 (bệnh nền ĐTĐ/lao/Crohn, rối loạn tự chủ phân/xì hơi, số lần mổ vùng hậu môn); Khám 2 (thăm trực tràng tìm lỗ trong & đánh giá trương lực cơ thắt có đồng ý + người chứng kiến; khám các vùng khác loại trừ ổ rò phụ).',
+      q2: '<strong>2a (1,0đ):</strong> 1. Rò hậu môn mạn tính tái phát; 2. Nguy cơ ảnh hưởng cơ thắt khi phẫu thuật.<br><strong>2b (1,0đ):</strong> Sơ bộ: Rò hậu môn (nguồn gốc tuyến hậu môn–trực tràng). Phân biệt 1: Áp xe cạnh hậu môn chưa vỡ/tái phát. Phân biệt 2: Nang xoang lông (pilonidal) / Rò thứ phát do Crohn hoặc lao. Cơ chế: nhiễm trùng tuyến hậu môn tại đường lược tạo áp xe (cấp) → khi thoát mủ không triệt để sẽ tạo đường biểu mô hóa nối ống hậu môn ra da (mạn).',
+      q3: '<strong>CLS (0,5đ):</strong> CTM, đường huyết đói/HbA1c, X-quang phổi; Siêu âm qua lòng hậu môn hoặc MRI vùng chậu–hậu môn để định vị đường rò với cơ thắt. Lưu ý an toàn: Không dùng que thăm dò chọc mù thô bạo lúc khám ngoại trú (dễ tạo đường rò giả).',
+      q4: '<strong>ISBAR (0,5đ):</strong> Báo cáo rõ vị trí 5h–6h, tình trạng trương lực cơ thắt bình thường, đề nghị MRI/siêu âm nội hậu môn lập bản đồ trước mổ.',
+      q5: '<strong>5a (0,75đ):</strong> BC/CRP bình thường (không áp xe cấp), HbA1c/X-quang phổi bình thường (loại trừ ĐTĐ/lao); MRI/Siêu âm xác định đường rò xuyên cơ thắt thấp từ 5h đến 6h, không nhánh phụ.<br><strong>5b (0,75đ):</strong> Rò hậu môn đơn giản xuyên cơ thắt thấp (Parks B), lỗ ngoài 5 giờ – lỗ trong 6 giờ.',
+      q6: '<strong>Goodsall &amp; Parks (0,5đ):</strong> Goodsall: Lỗ ngoài 5h thuộc nửa sau đường ngang hậu môn → đường rò đi cong đổ vào đường giữa sau (6h). Parks: Gồm 4 loại (Gian cơ thắt, Xuyên cơ thắt, Trên cơ thắt, Ngoài cơ thắt) → ca này là Rò xuyên cơ thắt (loại B) mức thấp.',
+      q7: '<strong>SOAP HP1 (1,5đ):</strong> S: Đau 3/10, chưa đi tiêu, lo lắng nhiễm trùng khi đại tiện. O: Sinh hiệu ổn, vết mổ mở hở sạch, gạc thấm ít dịch hồng, không chảy máu tươi. A/P: HP1 cắt mở đường rò ổn định — dùng thuốc làm mềm phân, ăn chất xơ, uống đủ nước; giải thích vết thương lành từ đáy lên mặt da, hướng dẫn ngâm hậu môn nước ấm sạch sau mỗi lần đại tiện, theo dõi chảy máu đỏ tươi/sốt.'
+    }
+  },
+  {
+    id: 'c9',
+    code: 'ĐỀ 09 · HẬU MÔN TRỰC TRÀNG',
+    group: 'thanhbung',
+    difficulty: 'Cơ bản',
+    title: 'Trĩ nội độ IV tắc mạch cấp tính',
+    summary: 'Nữ 48 tuổi, búi trĩ sa ra ngoài hậu môn không đẩy lên được 2 ngày, sưng tím đau dữ dội, rỉ máu đỏ tươi.',
+    q6Title: 'Phân độ Trĩ nội (I–IV), Phân biệt Trĩ nội – Trĩ ngoại & Chỉ định điều trị',
+    partA: {
+      intro: 'Bệnh nhân nữ, 48 tuổi, nhập cấp cứu lúc 11 giờ 00 vì khối sa ở hậu môn sưng đau dữ dội 2 ngày nay.',
+      history: 'Tiền căn đi tiêu ra máu đỏ tươi nhỏ giọt và có búi sa ra ngoài khi rặn hơn 5 năm nay, trước đây sau đi tiêu phải dùng tay đẩy mới tụt vào. Hai ngày nay sau một đợt táo bón rặn mạnh, búi trĩ sa hẳn ra ngoài không đẩy vào được nữa, sưng to nhanh và đau nhức dữ dội mức 8/10 khiến bệnh nhân không ngồi được, rỉ ít máu đỏ tươi dính băng vệ sinh.',
+      exam: 'Lúc 11 giờ 15: Tỉnh, mệt vì đau, da niêm mạc hơi nhợt nhẹ. T° 37,4 °C, M 92 l/p, HA 122/78 mmHg, NT 18 l/p, SpO₂ 99%. Bụng mềm, không đau. Khám hậu môn (tư thế nghiêng trái): quanh hậu môn có khối búi trĩ nội sa nằm trên đường răng cưa trồi hẳn ra ngoài, kích thước 3 × 2,5 cm ở vị trí 3h và 7h, bề mặt niêm mạc trụ phù nề căng bóng, có vùng tím đen (tắc mạch) và trợt rỉ ít máu đỏ tươi, ấn rất đau, không đẩy lên được.'
+    },
+    partB: {
+      extraExam: 'Hỏi thêm: Không sụt cân gần đây, không thay đổi thói quen phân dẹt hay tiêu đàm nhầy. Gia đình không có ai mắc ung thư đại trực tràng. Kinh nguyệt bình thường. Khám thêm: Không sờ thấy u bụng, không hạch bẹn sưng; chưa soi hậu môn sâu vì đang sưng đau cấp.',
+      labs: [
+        { name: 'Hemoglobin / MCV', val: '10,4 g/dL / 76 fL', ref: '12–15 / 80–98', pos: 18, bandStart: 30, bandWidth: 50, abnormal: true },
+        { name: 'Bạch cầu / Tiểu cầu', val: '9,6 G/L / 310 G/L', ref: '4–10 / 150–450', pos: 52, bandStart: 20, bandWidth: 45, abnormal: false },
+        { name: 'Đông máu (PT / aPTT / INR)', val: 'INR 1,02 / aPTT 29s', ref: 'Bình thường', pos: 50, bandStart: 25, bandWidth: 50, abnormal: false },
+        { name: 'Ure / Creatinine', val: '4,2 mmol/L / 64 µmol/L', ref: '2,5–7,5 / 44–80', pos: 45, bandStart: 20, bandWidth: 55, abnormal: false }
+      ],
+      imaging: 'Chưa nội soi đại trực tràng trong giai đoạn tắc mạch đau cấp (hẹn nội soi đại trực tràng toàn bộ sau khi ổn định để tầm soát loại trừ u trực tràng phối hợp ở tuổi 48 có thiếu máu nhẹ). Siêu âm bụng tổng quát: Gan, lách, ổ bụng bình thường, không hạch ổ bụng.',
+      postop: 'Ngày 1 sau phẫu thuật cắt trĩ cấp cứu (Milligan-Morgan cắt các búi trĩ tắc mạch hoại tử nông, chừa cầu da niêm mạc). Sáng 07h00: Đau vùng hậu môn giảm còn 4/10 (uống giảm đau phối hợp), đã trung tiện, chưa đi tiêu, đã tự đi tiểu được 900 mL (sau khi tháo gạc chèn hậu môn). T° 37,1 °C, M 80 l/p, HA 120/74 mmHg, NT 18 l/p. Băng gạc hậu môn thấm ít dịch hồng, không chảy máu đỏ tươi ồ ạt. Hb kiểm tra ổn định 10,3 g/dL.'
+    },
+    hints: {
+      q1: [
+        'Khai thác diễn tiến độ sa của búi trĩ qua nhiều năm (tự lên vs phải đẩy vs không đẩy được) và tìm dấu hiệu báo động ung thư trực tràng.',
+        'Cơ năng: tiêu máu đỏ tươi + búi sa 5 năm (trước tự đẩy), nay sa kẹt 2 ngày đau 8/10. Thực thể: da niêm hơi nhợt, búi trĩ niêm trụ vị trí 3h/7h sưng tím tắc mạch, không đẩy lên. Hỏi: dấu hiệu báo động (sụt cân, phân dẹt, tiền căn gia đình ung thư ĐTT).'
+      ],
+      q2: [
+        'Tại sao ở bệnh nhân 48 tuổi có tiêu máu và thiếu máu Hb 10,4 g/dL, dù nhìn thấy trĩ rõ vẫn phải đặt ra vấn đề loại trừ ung thư trực tràng?',
+        'Vấn đề 1: Trĩ nội độ IV biến chứng tắc mạch/thắt nghẹt đau cấp; 2: Thiếu máu mạn tính (Hb 10,4, MCV 76 — hồng cầu nhỏ nhược sắc); 3: Cần loại trừ tổn thương ống tiêu hóa trên/dưới gây chảy máu phối hợp. Phân biệt: Sa trực tràng toàn bộ (vòng niêm mạc đồng tâm); Ung thư ống hậu môn – trực tràng thấp.'
+      ],
+      q3: [
+        'Thủ thuật điều trị trĩ nào CHỐNG CHỈ ĐỊNH khi trĩ độ IV đang tắc mạch sưng đau cấp? Và cần chỉ định cận lâm sàng gì sau khi qua cơn cấp?',
+        'CTM (đánh giá mức độ thiếu máu, MCV), Đông máu, Sinh hóa cơ bản. Hẹn nội soi đại trực tràng toàn bộ sau khi hết sưng đau cấp để loại trừ ung thư đại trực tràng. CHỐNG CHỈ ĐỊNH: Không thắt búi trĩ bằng dây thun hay chích xơ (chỉ dùng cho độ I–II không biến chứng); không cố đẩy mạnh búi trĩ đang hoại tử vào trong gây nhiễm trùng/chảy máu.'
+      ],
+      q4: [
+        'Báo cáo ISBAR nêu mức độ đau 8/10, dấu hiệu thiếu máu nhẹ và đề nghị xử trí giảm đau + chuẩn bị phẫu thuật cắt búi trĩ tắc mạch.',
+        'I: SV Y3 báo BN nữ 48t. S: Đau hậu môn 8/10 do búi trĩ sa tím không đẩy lên được 2 ngày, rỉ máu, niêm nhợt nhẹ. B: Tiền căn trĩ 5 năm. A: Trĩ nội độ IV biến chứng tắc mạch, theo dõi thiếu máu mạn. R: Giảm đau, ngâm ấm/chườm mát, xét nghiệm CTM + đông máu và hội chẩn phẫu thuật cắt trĩ.'
+      ],
+      q5: [
+        'Đọc chỉ số Hb 10,4 g/dL kèm MCV 76 fL để nhận định thiếu máu mạn tính thiếu sắt do rỉ máu kéo dài.',
+        'Hb 10,4 g/dL + MCV 76 fL → thiếu máu hồng cầu nhỏ nhược sắc mức độ nhẹ–vừa phù hợp mất máu rỉ rả mạn tính qua trĩ; Đông máu & BC bình thường. Chẩn đoán: Trĩ nội độ IV (vị trí 3h, 7h) biến chứng tắc mạch cấp tính, kèm thiếu máu mạn mức độ nhẹ–vừa (chờ nội soi ĐTT loại trừ nguyên nhân phối hợp).'
+      ],
+      q6: [
+        'Nêu đủ 4 độ trĩ nội (I: chảy máu; II: sa tự lên; III: phải đẩy; IV: sa thường xuyên/thắt nghẹt) và ranh giới giải phẫu với trĩ ngoại.',
+        'Đường răng cưa: Trĩ nội trên đường răng cưa (biểu mô trụ), trĩ ngoại dưới đường răng cưa (biểu mô lát tầng, nhiều thần kinh cảm giác đau). Bệnh nhân trước đây ở độ III (phải dùng tay đẩy), nay tiến triển độ IV (sa thường xuyên không đẩy lên được + tắc mạch). Độ III–IV cần phẫu thuật (Milligan-Morgan/Ferguson/Longo), không dùng thắt thun.'
+      ],
+      q7: [
+        'Hậu phẫu cắt trĩ thường gặp biến chứng sớm nào về tiểu tiện và chảy máu? Lưu ý bổ sung sắt cho thiếu máu và hẹn nội soi.',
+        'S: Đau 4/10, đã trung tiện, chưa đi tiêu, đã tự tiểu (rất quan trọng vì dễ bí tiểu sau mổ trĩ). O: Sinh hiệu ổn, gạc thấm ít dịch hồng không chảy máu ồ ạt, Hb 10,3 g/dL. A/P: HP1 cắt trĩ ổn định — tiếp giảm đau, làm mềm phân/chất xơ, ngâm hậu môn, bổ sung sắt uống và hẹn nội soi đại trực tràng kiểm tra khi vết mổ lành.'
+      ]
+    },
+    rubric: {
+      q1: '<strong>1a (0,5đ):</strong> Cơ năng (tiêu máu đỏ tươi & sa búi 5 năm trước phải đẩy, nay sa không lên 2 ngày, đau 8/10); Thực thể (da niêm nhợt nhẹ, búi trĩ trên đường răng cưa 3h & 7h sưng phù nề, vùng tím đen tắc mạch, rỉ máu, không đẩy lên); Sinh tồn (M 92, HA 122/78, T 37,4 °C).<br><strong>1b (0,5đ):</strong> Hỏi 3 (sụt cân/thay đổi khuôn phân/tiêu đàm nhầy, tiền căn gia đình ung thư ĐTT, thuốc chống đông); Khám 2 (khám bụng tìm khối u/gan to, thăm trực tràng nhẹ nhàng hoặc soi hậu môn khi giảm đau để loại trừ u trực tràng thấp).',
+      q2: '<strong>2a (1,0đ):</strong> 1. Trĩ nội độ IV tắc mạch đau cấp; 2. Thiếu máu mạn tính do chảy máu kéo dài; 3. Cần loại trừ ung thư đại trực tràng ở tuổi 48.<br><strong>2b (1,0đ):</strong> Sơ bộ: Trĩ nội độ IV biến chứng tắc mạch cấp tính. Phân biệt 1: Sa trực tràng toàn bộ (nếp niêm mạc vòng tròn đồng tâm). Phân biệt 2: Ung thư ống hậu môn/trực tràng sa lồi. Cơ chế: giãn tĩnh mạch đám rối trĩ trong phía trên đường răng cưa sa ra ngoài bị cơ thắt hậu môn co thắt kẹt làm ứ trệ hồi lưu tĩnh mạch → hình thành huyết khối tắc mạch và thiếu máu/loét niêm mạc.',
+      q3: '<strong>CLS (0,5đ):</strong> CTM (Hb, MCV), Đông máu, Ure/Cre, Siêu âm bụng; Hẹn nội soi đại trực tràng toàn bộ sau khi ổn định để tầm soát ung thư ĐTT. CHỐNG CHỈ ĐỊNH: Không thắt dây thun hay chích xơ ở độ IV tắc mạch; không cố đẩy bạo lực khối trĩ hoại tử vào trong.',
+      q4: '<strong>ISBAR (0,5đ):</strong> Nêu rõ tình trạng đau 8/10, búi trĩ tím tắc mạch không đẩy lên được, niêm nhợt nhẹ; đề nghị giảm đau, xét nghiệm CTM + đông máu và hội chẩn mổ cắt trĩ.',
+      q5: '<strong>5a (0,75đ):</strong> Hb 10,4 g/dL, MCV 76 fL → thiếu máu hồng cầu nhỏ nhược sắc do mất máu rỉ rả mạn tính; BC & đông máu bình thường → an toàn phẫu thuật.<br><strong>5b (0,75đ):</strong> Trĩ nội độ IV (vị trí 3h, 7h) biến chứng tắc mạch cấp tính, kèm thiếu máu mạn mức độ nhẹ–vừa.',
+      q6: '<strong>Phân độ Trĩ (0,5đ):</strong> Ranh giới đường răng cưa (trĩ nội trên đường răng cưa biểu mô trụ, trĩ ngoại dưới đường răng cưa). 4 độ: Độ I chảy máu, Độ II sa tự lên, Độ III sa phải đẩy, Độ IV sa thường xuyên/thắt nghẹt. Ca này chuyển từ III sang IV tắc mạch → chỉ định phẫu thuật cắt trĩ.',
+      q7: '<strong>SOAP HP1 (1,5đ):</strong> S: Đau 4/10, đã trung tiện, tự tiểu 900 mL (loại trừ bí tiểu phản xạ sau mổ trĩ). O: Sinh hiệu ổn, gạc thấm ít dịch hồng không chảy máu thứ phát, Hb 10,3. A/P: (1) HP1 cắt trĩ Milligan-Morgan ổn định — tiếp giảm đau, làm mềm phân, ngâm hậu môn nước ấm, theo dõi chảy máu thứ phát & hẹp hậu môn; (2) Bổ sung sắt đường uống điều trị thiếu máu và hẹn nội soi đại trực tràng tầm soát khi lành thương.'
+    }
+  }
+];
+
+const PDQI_ITEMS = [
+  { id: 'p1', label: 'Cập nhật: Dữ kiện thuộc lần đánh giá hôm nay; giá trị cũ chỉ dùng so sánh.' },
+  { id: 'p2', label: 'Chính xác: Số liệu khớp phiếu XN/theo dõi, không copy nhầm hôm qua.' },
+  { id: 'p3', label: 'Đầy đủ: Mọi vấn đề trong danh sách đều có A và P; đủ trung tiện, ăn, tiểu.' },
+  { id: 'p4', label: 'Có tổ chức: S, O, A, P đúng vị trí; không đưa xét nghiệm vào phần S.' },
+  { id: 'p5', label: 'Có tổng hợp: Phần A nêu nhận định & xu hướng thay vì chép lại số liệu.' },
+  { id: 'p6', label: 'Nhất quán: S ghi đã trung tiện thì P không ghi chờ trung tiện.' }
+];
+
+const DEFAULT_STATE = {
+  activeCaseId: null,
+  answers: {},
+  timers: {},
+  pdqi: {}
+};
+
+let appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+let currentPhase = 'A';
+let rubricVisible = false;
+let timerInterval = null;
+let saveDebounce = null;
+
+function setSaveStatus(text, status) {
+  const el = document.getElementById('save-status');
+  if (!el) return;
+  el.textContent = text;
+  el.setAttribute('data-status', status || 'info');
+}
+
+async function persistState() {
+  if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== 'function') return;
+  try {
+    await window.notebookAppApi.setAppState(appState);
+    setSaveStatus('Đã lưu tự động', 'ok');
+  } catch (e) {
+    setSaveStatus('Lỗi đồng bộ lưu trữ', 'alert');
+  }
+}
+
+function queueSave() {
+  setSaveStatus('Đang lưu...', 'warn');
+  clearTimeout(saveDebounce);
+  saveDebounce = setTimeout(persistState, 350);
+}
+
+function getCaseCompletion(caseId) {
+  const ans = appState.answers[caseId] || {};
+  const keys = ['q1_cn', 'q1_tt', 'q1_st', 'q1_hk', 'q2_vd', 'q2_cd', 'q3_cls', 'q4_isbar', 'q5_cls', 'q5_cd', 'q6_score', 'q7_s', 'q7_o', 'q7_ap'];
+  let filled = 0;
+  keys.forEach(function(k) {
+    if (ans[k] && ans[k].trim().length > 5) filled++;
+  });
+  return { filled: filled, total: keys.length, done: filled >= 10 };
+}
+
+function formatSeconds(sec) {
+  const s = Math.max(0, Math.floor(sec));
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
+}
+
+function renderDashboard() {
+  const searchEl = document.getElementById('filter-search');
+  const groupEl = document.getElementById('filter-group');
+  const diffEl = document.getElementById('filter-diff');
+  const grid = document.getElementById('case-grid');
+  if (!grid) return;
+
+  const q = searchEl ? searchEl.value.trim().toLowerCase() : '';
+  const grp = groupEl ? groupEl.value : 'all';
+  const diff = diffEl ? diffEl.value : 'all';
+
+  let completedCount = 0;
+  CASES.forEach(function(c) {
+    if (getCaseCompletion(c.id).done) completedCount++;
+  });
+  const kpiComp = document.getElementById('kpi-completed');
+  if (kpiComp) kpiComp.textContent = completedCount + ' / ' + CASES.length;
+
+  const filtered = CASES.filter(function(c) {
+    const matchQ = !q || c.title.toLowerCase().includes(q) || c.summary.toLowerCase().includes(q) || c.code.toLowerCase().includes(q);
+    const matchG = grp === 'all' || c.group === grp;
+    const matchD = diff === 'all' || c.difficulty === diff;
+    return matchQ && matchG && matchD;
+  });
+
+  if (filtered.length === 0) {
+    grid.innerHTML = `<div class="status-card" data-status="warn"><strong>Không tìm thấy đề thi phù hợp.</strong><p class="case-desc">Thử xóa bộ lọc hoặc đổi từ khóa tìm kiếm khác.</p></div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered.map(function(c) {
+    const stat = getCaseCompletion(c.id);
+    const t = appState.timers[c.id] || { partASec: 1800, partBSec: 900 };
+    const totalLeft = (t.partASec || 0) + (t.partBSec || 0);
+    const diffChip = c.difficulty === 'Nâng cao' ? 'alert' : (c.difficulty === 'Trung bình' ? 'warn' : 'info');
+    return `
+      <article class="case-card" data-done="${stat.done}">
+        <div>
+          <div class="case-meta">
+            <span class="kicker">${c.code}</span>
+            <span class="chip" data-status="${diffChip}">${c.difficulty}</span>
+          </div>
+          <h2 class="case-title">${c.title}</h2>
+          <p class="case-desc">${c.summary}</p>
+        </div>
+        <div class="case-footer">
+          <div>
+            <span class="chip" data-status="${stat.done ? 'ok' : 'info'}">${stat.filled}/${stat.total} mục</span>
+            <span class="mono-num" style="margin-left: var(--space-xs); color: var(--on-surface-variant);">Còn ${formatSeconds(totalLeft)}</span>
+          </div>
+          <button type="button" class="btn btn-primary" onclick="openCase('${c.id}')">${stat.filled > 0 ? 'Làm tiếp' : 'Bắt đầu thi'}</button>
+        </div>
+      </article>
+    `;
+  }).join('');
+}
+
+function applyFilters() { renderDashboard(); }
+
+function resetFilters() {
+  const s = document.getElementById('filter-search');
+  const g = document.getElementById('filter-group');
+  const d = document.getElementById('filter-diff');
+  if (s) s.value = '';
+  if (g) g.value = 'all';
+  if (d) d.value = 'all';
+  renderDashboard();
+}
+
+function renderVignette(c) {
+  const aEl = document.getElementById('vignette-a-content');
+  const bEl = document.getElementById('vignette-b-content');
+  if (aEl) {
+    aEl.innerHTML = `
+      <div class="status-card" data-status="info" style="margin-bottom: var(--space-md);">
+        <div class="kicker">Tình huống ban đầu</div>
+        <p style="margin: 0;">${c.partA.intro}</p>
+      </div>
+      <div style="margin-bottom: var(--space-md);">
+        <h3 class="sub-heading">Bệnh sử</h3>
+        <p style="margin: 0;">${c.partA.history}</p>
+      </div>
+      <div>
+        <h3 class="sub-heading">Thăm khám lúc nhập viện</h3>
+        <p style="margin: 0;">${c.partA.exam}</p>
+      </div>
+    `;
+  }
+  if (bEl) {
+    const labRows = c.partB.labs.map(function(l) {
+      return `
+        <tr>
+          <td><strong>${l.name}</strong><div style="font-size: 0.78rem; color: var(--on-surface-variant);">Tham chiếu: ${l.ref}</div></td>
+          <td class="mono-num" style="color: ${l.abnormal ? 'var(--error)' : 'var(--tertiary)'}; font-weight: 600;">${l.val}</td>
+          <td>
+            <div class="range-track" title="Dải tham chiếu màu xanh">
+              <div class="range-band" style="left: ${l.bandStart}%; width: ${l.bandWidth}%;"></div>
+              <div class="range-dot" data-abnormal="${l.abnormal}" style="left: ${l.pos}%;"></div>
+            </div>
+          </td>
+        </tr>
+      `;
+    }).join('');
+
+    bEl.innerHTML = `
+      <div style="margin-bottom: var(--space-md);">
+        <h3 class="sub-heading">Kết quả hỏi thêm &amp; khám thêm</h3>
+        <p style="margin: 0;">${c.partB.extraExam}</p>
+      </div>
+      <div style="margin-bottom: var(--space-md); overflow-x: auto;">
+        <h3 class="sub-heading">Kết quả xét nghiệm (Vitals Range)</h3>
+        <table class="lab-table">
+          <thead><tr><th>Xét nghiệm</th><th>Kết quả</th><th>Khoảng chuẩn</th></tr></thead>
+          <tbody>${labRows}</tbody>
+        </table>
+      </div>
+      <div class="status-card" data-status="warn" style="margin-bottom: var(--space-md);">
+        <div class="kicker">Chẩn đoán hình ảnh</div>
+        <p style="margin: 0;">${c.partB.imaging}</p>
+      </div>
+      <div class="status-card" data-status="ok">
+        <div class="kicker">Diễn tiến Hậu phẫu ngày 1 (Câu 7 SOAP)</div>
+        <p style="margin: 0;">${c.partB.postop}</p>
+      </div>
+    `;
+  }
+}
+
+function updateTimerUI() {
+  const cId = appState.activeCaseId;
+  if (!cId) return;
+  const t = appState.timers[cId] || { partASec: 1800, partBSec: 900, running: true };
+  const sec = currentPhase === 'A' ? t.partASec : t.partBSec;
+  const disp = document.getElementById('timer-display');
+  const lbl = document.getElementById('timer-phase-label');
+  const btn = document.getElementById('btn-toggle-timer');
+  if (disp) {
+    disp.textContent = formatSeconds(sec);
+    disp.setAttribute('data-phase', sec <= 180 ? 'warning' : 'normal');
+  }
+  if (lbl) lbl.textContent = currentPhase === 'A' ? 'Phần A (30 phút)' : 'Phần B (15 phút)';
+  if (btn) btn.textContent = t.running ? 'Tạm dừng' : 'Tiếp tục';
+}
+
+function startTimerLoop() {
+  clearInterval(timerInterval);
+  timerInterval = setInterval(function() {
+    const cId = appState.activeCaseId;
+    if (!cId) return;
+    const t = appState.timers[cId];
+    if (!t || !t.running) return;
+    if (currentPhase === 'A' && t.partASec > 0) t.partASec--;
+    else if (currentPhase === 'B' && t.partBSec > 0) t.partBSec--;
+    updateTimerUI();
+  }, 1000);
+}
+
+function toggleTimer() {
+  const cId = appState.activeCaseId;
+  if (!cId || !appState.timers[cId]) return;
+  appState.timers[cId].running = !appState.timers[cId].running;
+  updateTimerUI();
+  queueSave();
+}
+
+function resetExamTimer(btn) {
+  const cId = appState.activeCaseId;
+  if (!cId) return;
+  if (btn.dataset.armed !== 'true') {
+    btn.dataset.armed = 'true';
+    btn.textContent = 'Bấm lại để xác nhận';
+    return;
+  }
+  btn.dataset.armed = 'false';
+  btn.textContent = "Đặt lại 45'";
+  appState.timers[cId] = { partASec: 1800, partBSec: 900, running: true };
+  updateTimerUI();
+  queueSave();
+}
+
+function switchPhase(phase) {
+  currentPhase = phase;
+  const isA = phase === 'A';
+  const toggleEl = function(id, show) {
+    const el = document.getElementById(id);
+    if (el) el.classList.toggle('hidden', !show);
+  };
+  toggleEl('vignette-a-content', isA);
+  toggleEl('vignette-b-content', !isA);
+  toggleEl('questions-part-a', isA);
+  toggleEl('questions-part-b', !isA);
+  toggleEl('btn-next-phase', isA);
+  toggleEl('btn-prev-phase', !isA);
+
+  const tabA = document.getElementById('tab-vignette-a');
+  const tabB = document.getElementById('tab-vignette-b');
+  if (tabA) tabA.setAttribute('aria-selected', String(isA));
+  if (tabB) tabB.setAttribute('aria-selected', String(!isA));
+
+  const bannerT = document.getElementById('phase-banner-title');
+  const bannerN = document.getElementById('phase-banner-note');
+  if (bannerT) bannerT.textContent = isA ? 'Phần A (Câu 1 – Câu 4 · 4,0 điểm · 30 phút)' : 'Phần B (Câu 5 – Câu 7 · 3,5 điểm · 15 phút)';
+  if (bannerN) bannerN.textContent = isA ? 'Hoàn thành tiếp cận lâm sàng ban đầu, biện luận chẩn đoán, chỉ định cận lâm sàng và báo cáo ISBAR trước khi mở Phần B.' : 'Đọc kết quả cận lâm sàng, đối chiếu tiêu chuẩn phân độ chuyên biệt và viết phiếu diễn tiến SOAP hậu phẫu ngày 1.';
+  updateTimerUI();
+}
+
+function loadCaseAnswers(c) {
+  const ans = appState.answers[c.id] || {};
+  const map = {
+    'ans-q1-cn': 'q1_cn', 'ans-q1-tt': 'q1_tt', 'ans-q1-st': 'q1_st', 'ans-q1-hk': 'q1_hk',
+    'ans-q2-vd': 'q2_vd', 'ans-q2-cd': 'q2_cd', 'ans-q3-cls': 'q3_cls', 'ans-q4-isbar': 'q4_isbar',
+    'ans-q5-cls': 'q5_cls', 'ans-q5-cd': 'q5_cd', 'ans-q6-score': 'q6_score',
+    'ans-q7-s': 'q7_s', 'ans-q7-o': 'q7_o', 'ans-q7-ap': 'q7_ap'
+  };
+  Object.keys(map).forEach(function(domId) {
+    const el = document.getElementById(domId);
+    if (el) el.value = ans[map[domId]] || '';
+  });
+
+  const pdqiBox = document.getElementById('pdqi-checklist');
+  const savedPdqi = appState.pdqi[c.id] || {};
+  if (pdqiBox) {
+    pdqiBox.innerHTML = PDQI_ITEMS.map(function(item) {
+      return `
+        <label class="pdqi-item">
+          <input type="checkbox" ${savedPdqi[item.id] ? 'checked' : ''} onchange="togglePdqi('${item.id}', this.checked)">
+          <span>${item.label}</span>
+        </label>
+      `;
+    }).join('');
+  }
+}
+
+function openCase(caseId) {
+  const c = CASES.find(function(x) { return x.id === caseId; });
+  if (!c) return;
+  appState.activeCaseId = caseId;
+  if (!appState.timers[caseId]) appState.timers[caseId] = { partASec: 1800, partBSec: 900, running: true };
+  rubricVisible = false;
+  hideAllHintsAndRubrics();
+
+  const codeEl = document.getElementById('ws-case-code');
+  const titleEl = document.getElementById('ws-case-title');
+  const q6El = document.getElementById('q6-dynamic-title');
+  if (codeEl) codeEl.textContent = c.code + ' · ' + c.difficulty;
+  if (titleEl) titleEl.textContent = c.title;
+  if (q6El) q6El.textContent = c.q6Title;
+
+  renderVignette(c);
+  loadCaseAnswers(c);
+  switchPhase('A');
+
+  document.getElementById('view-dashboard').classList.add('hidden');
+  document.getElementById('view-workspace').classList.remove('hidden');
+  document.getElementById('btn-back-dashboard').classList.remove('hidden');
+  startTimerLoop();
+  queueSave();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function goDashboard() {
+  clearInterval(timerInterval);
+  appState.activeCaseId = null;
+  document.getElementById('view-workspace').classList.add('hidden');
+  document.getElementById('view-dashboard').classList.remove('hidden');
+  document.getElementById('btn-back-dashboard').classList.add('hidden');
+  renderDashboard();
+  queueSave();
+}
+
+function saveAnswer(key, val) {
+  const cId = appState.activeCaseId;
+  if (!cId) return;
+  if (!appState.answers[cId]) appState.answers[cId] = {};
+  appState.answers[cId][key] = val;
+  queueSave();
+}
+
+function togglePdqi(itemId, checked) {
+  const cId = appState.activeCaseId;
+  if (!cId) return;
+  if (!appState.pdqi[cId]) appState.pdqi[cId] = {};
+  appState.pdqi[cId][itemId] = checked;
+  queueSave();
+}
+
+function hideAllHintsAndRubrics() {
+  ['q1','q2','q3','q4','q5','q6','q7'].forEach(function(q) {
+    [1, 2].forEach(function(lvl) {
+      const h = document.getElementById('hint-' + q + '-' + lvl);
+      if (h) h.classList.add('hidden');
+    });
+    const r = document.getElementById('rubric-' + q);
+    if (r) r.classList.add('hidden');
+  });
+  const btn = document.getElementById('btn-toggle-rubric');
+  if (btn) btn.textContent = 'Xem Đáp án Mẫu & Thang điểm Chi tiết';
+}
+
+function toggleHint(qKey, level) {
+  const c = CASES.find(function(x) { return x.id === appState.activeCaseId; });
+  if (!c) return;
+  const el = document.getElementById('hint-' + qKey + '-' + level);
+  if (!el) return;
+  const wasHidden = el.classList.contains('hidden');
+  if (wasHidden) {
+    const prefix = level === 1 ? 'Cấp 1 — Câu hỏi tư duy gợi mở: ' : 'Cấp 2 — Từ khóa y khoa đắt giá: ';
+    el.innerHTML = '<strong>' + prefix + '</strong>' + c.hints[qKey][level - 1];
+    el.classList.remove('hidden');
+  } else {
+    el.classList.add('hidden');
+  }
+}
+
+function toggleRubrics() {
+  const c = CASES.find(function(x) { return x.id === appState.activeCaseId; });
+  if (!c) return;
+  rubricVisible = !rubricVisible;
+  ['q1','q2','q3','q4','q5','q6','q7'].forEach(function(q) {
+    const el = document.getElementById('rubric-' + q);
+    if (!el) return;
+    if (rubricVisible) {
+      el.innerHTML = '<div class="kicker" style="color: var(--secondary);">Đáp án mẫu &amp; Thang điểm chuẩn Ngoại Y3</div>' + c.rubric[q];
+      el.classList.remove('hidden');
+    } else {
+      el.classList.add('hidden');
+    }
+  });
+  const btn = document.getElementById('btn-toggle-rubric');
+  if (btn) btn.textContent = rubricVisible ? 'Ẩn Đáp án Mẫu' : 'Xem Đáp án Mẫu & Thang điểm Chi tiết';
+}
+
+function clearCaseAnswers(btn) {
+  const c = CASES.find(function(x) { return x.id === appState.activeCaseId; });
+  if (!c) return;
+  if (btn.dataset.armed !== 'true') {
+    btn.dataset.armed = 'true';
+    btn.textContent = 'Bấm lại để xóa hết bài viết';
+    return;
+  }
+  btn.dataset.armed = 'false';
+  btn.textContent = 'Xóa bài làm ca này';
+  appState.answers[c.id] = {};
+  appState.pdqi[c.id] = {};
+  loadCaseAnswers(c);
+  queueSave();
+  const fb = document.getElementById('action-feedback');
+  if (fb) fb.textContent = 'Đã xóa bài làm ca hiện tại.';
+}
+
+async function copyForAI() {
+  const c = CASES.find(function(x) { return x.id === appState.activeCaseId; });
+  if (!c) return;
+  const a = appState.answers[c.id] || {};
+  const payload = [
+    `=== BÀI THI LÂM SÀNG NGOẠI KHOA Y3 — ${c.title} ===`,
+    `Đề bài tóm tắt: ${c.partA.intro} ${c.partA.history} ${c.partA.exam}`,
+    `CLS & Diễn tiến Phần B: ${c.partB.imaging} | ${c.partB.postop}`,
+    `\n--- BÀI LÀM CỦA SINH VIÊN ---`,
+    `[Câu 1a] Cơ năng: ${a.q1_cn || '(trống)'} | Thực thể: ${a.q1_tt || '(trống)'} | Sinh tồn: ${a.q1_st || '(trống)'}`,
+    `[Câu 1b] Hỏi 3 & Khám 2: ${a.q1_hk || '(trống)'}`,
+    `[Câu 2a] Danh sách vấn đề ưu tiên: ${a.q2_vd || '(trống)'}`,
+    `[Câu 2b] Chẩn đoán sơ bộ/phân biệt & Cơ chế: ${a.q2_cd || '(trống)'}`,
+    `[Câu 3] Đề nghị CLS & Chống chỉ định: ${a.q3_cls || '(trống)'}`,
+    `[Câu 4] Báo cáo ISBAR: ${a.q4_isbar || '(trống)'}`,
+    `[Câu 5a] Nhận định CLS bất thường: ${a.q5_cls || '(trống)'}`,
+    `[Câu 5b] Chẩn đoán xác định: ${a.q5_cd || '(trống)'}`,
+    `[Câu 6] ${c.q6Title}: ${a.q6_score || '(trống)'}`,
+    `[Câu 7 SOAP HP1] S: ${a.q7_s || '(trống)'} | O: ${a.q7_o || '(trống)'} | A&P: ${a.q7_ap || '(trống)'}`,
+    `\nHãy chấm điểm từng câu theo thang điểm chuẩn Ngoại khoa Y3 (7,5 điểm tự luận), chỉ ra thiếu sót y khoa và đề xuất cải thiện.`
+  ].join('\n');
+
+  const fb = document.getElementById('action-feedback');
+  try {
+    await navigator.clipboard.writeText(payload);
+    if (fb) fb.textContent = 'Đã copy toàn bộ đề & bài làm vào clipboard để AI chấm!';
+  } catch (err) {
+    if (fb) fb.textContent = 'Trình duyệt hạn chế clipboard tự động — hãy tải xuống hoặc bôi đen sao chép.';
+    if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+      window.notebookAppApi.triggerFileDownload({
+        content: payload,
+        contentType: 'text/plain',
+        encoding: 'UTF-8',
+        filename: `bailam-${c.id}.txt`
+      });
+    }
+  }
+}
+
+async function initApp() {
+  if (typeof lucide !== 'undefined' && typeof lucide.createIcons === 'function') {
+    lucide.createIcons();
+  }
+  if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+    try {
+      const saved = await window.notebookAppApi.getAppState();
+      if (saved && typeof saved === 'object') {
+        appState = Object.assign({}, DEFAULT_STATE, saved);
+        if (!appState.answers) appState.answers = {};
+        if (!appState.timers) appState.timers = {};
+        if (!appState.pdqi) appState.pdqi = {};
+      }
+      setSaveStatus('Đã đồng bộ bài làm', 'ok');
+    } catch (e) {
+      setSaveStatus('Chế độ phiên hiện tại', 'info');
+    }
+  }
+
+  renderDashboard();
+  if (appState.activeCaseId) {
+    openCase(appState.activeCaseId);
+  }
+  if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+    window.notebookAppApi.notifyAppReady();
+  }
+}
+
+document.addEventListener('DOMContentLoaded', initApp);
+</script>
+</body>
+</html>
